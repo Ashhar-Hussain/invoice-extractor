@@ -1,0 +1,18 @@
+{
+ "input": "text PDFs",
+ "n_docs": 32,
+ "per_field": {
+  "vendor": "32/32",
+  "invoice_number": "32/32",
+  "invoice_date": "32/32",
+  "due_date": "24/24",
+  "currency": "32/32",
+  "subtotal": "32/32",
+  "tax": "32/32",
+  "total": "32/32",
+  "items": "32/32"
+ },
+ "correct": 280,
+ "total": 280,
+ "accuracy": 1
+}

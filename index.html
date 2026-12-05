@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invoice &amp; Receipt Extractor: PDFs and photos to Excel</title>
+<meta name="description" content="Drop invoices or receipts (PDF, PNG, JPG). Get vendor, invoice number, dates, line items, tax and totals, with a math check, and export to Excel. Runs in your browser.">
+<meta property="og:title" content="Invoice & Receipt Extractor">
+<meta property="og:description" content="PDFs and photos of invoices to clean Excel rows, with a math check on every document. Runs in your browser.">
+<meta property="og:image" content="https://invoice-receipt-extractor.netlify.app/assets/cover.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='10' y='4' width='44' height='56' rx='8' fill='%230b1224' stroke='%2338bdf8' stroke-width='4'/%3E%3Cpath d='M20 22h24M20 32h24M20 42h14' stroke='%23a5b4fc' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="bg" aria-hidden="true"></div>
+<header class="top wrap">
+  <a class="brand" href="./" aria-label="Invoice and Receipt Extractor home">
+    <svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#a78bfa"/></linearGradient></defs><rect x="7" y="3" width="26" height="34" rx="6" fill="#0b1224" stroke="url(#g)" stroke-width="2.4"/><path d="M13 13h14M13 19h14M13 25h8" stroke="#c7d2fe" stroke-width="2.4" stroke-linecap="round"/><path d="M3 21h34" stroke="#38bdf8" stroke-width="1.6" opacity=".9"/></svg>
+    <span>Invoice &amp; Receipt Extractor</span>
+  </a>
+  <nav class="toplinks">
+    <a href="#how">How it works</a>
+    <a href="#tested">Accuracy</a>
+    <a class="ghost" href="https://github.com/Ashhar-Hussain/invoice-extractor" target="_blank" rel="noopener">
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.23 1.88.87 2.34.67.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+      Source code</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="eyebrow"><span class="dot"></span> Runs in your browser · files never leave your device</p>
+    <h1>Invoices and receipts to clean<br><span class="grad">spreadsheet rows</span>, in seconds.</h1>
+    <p class="lede">Drop PDFs or photos. It finds the vendor, invoice number, dates, line items, tax and totals, checks the math on every document, and exports to Excel.</p>
+  </section>
+
+  <section class="drop" id="drop" tabindex="0" role="button" aria-label="Add invoice or receipt files">
+    <input type="file" id="file" multiple accept=".pdf,image/png,image/jpeg,image/webp,image/bmp,image/tiff" hidden>
+    <div class="drop-inner">
+      <svg class="drop-icon" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><path d="M24 31V11m0 0-7 7m7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 29v6a4 4 0 0 0 4 4h22a4 4 0 0 0 4-4v-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <p class="drop-title">Drop invoices or receipts here</p>
+      <p class="drop-sub">PDF, PNG or JPG · many files at once · scanned pages and phone photos go through OCR</p>
+      <div class="drop-actions">
+        <button class="btn primary" id="choose" type="button">Choose files</button>
+        <button class="btn" id="samples" type="button">Try 9 sample documents</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="results" class="results" hidden>
+    <div class="stats" id="stats" aria-live="polite"></div>
+    <div class="card">
+      <div class="toolbar">
+        <h2>Extracted data <span class="hint">click a row to see line items · every cell is editable</span></h2>
+        <div class="exports">
+          <button class="btn small primary" id="xlsx" type="button" disabled>
+            <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M8 2v8m0 0-3-3m3 3 3-3M3 12v1.5h10V12"/></svg> Excel</button>
+          <button class="btn small" id="csv" type="button" disabled>CSV</button>
+          <button class="btn small" id="csvItems" type="button" disabled>Line items CSV</button>
+          <button class="btn small" id="json" type="button" disabled>JSON</button>
+          <button class="btn small" id="copy" type="button" disabled>Copy table</button>
+          <button class="btn small quiet" id="clear" type="button">Clear</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="grid" id="grid">
+          <thead><tr>
+            <th scope="col">Document</th><th scope="col">Vendor</th><th scope="col">Invoice no.</th><th scope="col">Date</th>
+            <th scope="col">Cur.</th><th scope="col" class="num">Subtotal</th><th scope="col" class="num">Tax</th><th scope="col" class="num">Total</th><th scope="col">Math check</th>
+          </tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="card detail" id="detail" hidden></div>
+  </section>
+
+  <section class="how" id="how">
+    <h2>How it works</h2>
+    <div class="steps">
+      <article class="step"><span class="num">1</span><h3>Read</h3><p>Text PDFs are read directly with their exact positions. Scanned pages and phone photos go through OCR, with tilt correction.</p></article>
+      <article class="step"><span class="num">2</span><h3>Understand</h3><p>It rebuilds lines and table columns, then finds labels in many forms: Invoice No., Rechnung Nr., VAT, GST, MwSt., Balance Due. It reads US and European number formats and dates written many ways.</p></article>
+      <article class="step"><span class="num">3</span><h3>Check</h3><p>Line items must add up to the subtotal, subtotal plus tax must equal the total, and qty × price must equal each amount. When OCR misreads a number, the math and the tax rate fix it, and the fix is shown.</p></article>
+    </div>
+  </section>
+
+  <section class="tested" id="tested">
+    <h2>Tested on 42 documents</h2>
+    <div class="scores">
+      <div class="score"><b>280 / 280</b><span>fields right on 32 text PDFs<br>(24 invoices, 8 receipts)</span></div>
+      <div class="score"><b>86 / 86</b><span>fields right on 10 phone-style scans<br>(tilted, noisy, JPEG)</span></div>
+      <div class="score"><b>6</b><span>currencies: USD, GBP, EUR, PKR, CAD, AED<br>3 invoice layouts and a till receipt</span></div>
+    </div>
+    <p class="fine">The test documents are made-up businesses created for this demo, so you can check every answer in the <a href="https://github.com/Ashhar-Hussain/invoice-extractor/tree/main/samples" target="_blank" rel="noopener">answer key</a>. Real invoices vary more. That is why every field stays editable and every document gets a math check before export. Tests run on every change in <a href="https://github.com/Ashhar-Hussain/invoice-extractor/actions" target="_blank" rel="noopener">GitHub Actions</a>.</p>
+  </section>
+</main>
+
+<footer class="foot wrap">
+  <p>Built by <a href="https://github.com/Ashhar-Hussain" target="_blank" rel="noopener">Ashhar Hussain</a>. Plain JavaScript with pdf.js and Tesseract OCR. No uploads, no accounts, no per-page fees.</p>
+  <p>The sample companies are made up. Need this connected to your inbox, Google Drive or accounting tool? <a href="https://github.com/Ashhar-Hussain" target="_blank" rel="noopener">Get in touch</a>.</p>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="src/extract.js"></script>
+<script src="src/tables.js"></script>
+<script src="src/xlsx.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

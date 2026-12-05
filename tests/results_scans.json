@@ -1,0 +1,19 @@
+{
+ "input": "scanned images (OCR)",
+ "n_docs": 10,
+ "seconds_per_page": 1,
+ "per_field": {
+  "vendor": "10/10",
+  "invoice_number": "10/10",
+  "invoice_date": "10/10",
+  "due_date": "6/6",
+  "currency": "10/10",
+  "subtotal": "10/10",
+  "tax": "10/10",
+  "total": "10/10",
+  "items": "10/10"
+ },
+ "correct": 86,
+ "total": 86,
+ "accuracy": 1
+}

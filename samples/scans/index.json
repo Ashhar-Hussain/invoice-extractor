@@ -1,0 +1,52 @@
+[
+ {
+  "file": "scan_01.jpg",
+  "source": "invoice_01.pdf",
+  "tilt_degrees": -0.56
+ },
+ {
+  "file": "scan_02.jpg",
+  "source": "invoice_04.pdf",
+  "tilt_degrees": -1.41
+ },
+ {
+  "file": "scan_03.jpg",
+  "source": "invoice_07.pdf",
+  "tilt_degrees": -0.24
+ },
+ {
+  "file": "scan_04.jpg",
+  "source": "invoice_10.pdf",
+  "tilt_degrees": 0.25
+ },
+ {
+  "file": "scan_05.jpg",
+  "source": "invoice_13.pdf",
+  "tilt_degrees": -1.14
+ },
+ {
+  "file": "scan_06.jpg",
+  "source": "invoice_16.pdf",
+  "tilt_degrees": 0.44
+ },
+ {
+  "file": "scan_07.jpg",
+  "source": "receipt_01.pdf",
+  "tilt_degrees": 0.58
+ },
+ {
+  "file": "scan_08.jpg",
+  "source": "receipt_03.pdf",
+  "tilt_degrees": 0.94
+ },
+ {
+  "file": "scan_09.jpg",
+  "source": "receipt_05.pdf",
+  "tilt_degrees": 0.73
+ },
+ {
+  "file": "scan_10.jpg",
+  "source": "receipt_07.pdf",
+  "tilt_degrees": -1.11
+ }
+]

@@ -1,0 +1,1200 @@
+[
+ {
+  "file": "invoice_01.pdf",
+  "kind": "invoice",
+  "vendor": "Northwind Office Supply LLC",
+  "invoice_number": "INV-10494",
+  "invoice_date": "2026-06-05",
+  "due_date": "2026-07-20",
+  "currency": "USD",
+  "subtotal": 1353.98,
+  "tax": 120.17,
+  "total": 1474.15,
+  "items": [
+   {
+    "description": "A4 copy paper, box of 5 reams",
+    "qty": 4,
+    "unit_price": 28.5,
+    "amount": 114.0
+   },
+   {
+    "description": "Printer toner cartridge",
+    "qty": 2,
+    "unit_price": 64.99,
+    "amount": 129.98
+   },
+   {
+    "description": "Office chair, ergonomic",
+    "qty": 3,
+    "unit_price": 189,
+    "amount": 567
+   },
+   {
+    "description": "Website maintenance (monthly)",
+    "qty": 1,
+    "unit_price": 450,
+    "amount": 450
+   },
+   {
+    "description": "Business cards, 500 pcs",
+    "qty": 2,
+    "unit_price": 39,
+    "amount": 78
+   },
+   {
+    "description": "Delivery and handling",
+    "qty": 1,
+    "unit_price": 15,
+    "amount": 15
+   }
+  ]
+ },
+ {
+  "file": "invoice_02.pdf",
+  "kind": "invoice",
+  "vendor": "Brightline Digital Ltd",
+  "invoice_number": "83657",
+  "invoice_date": "2026-01-27",
+  "due_date": "2026-02-10",
+  "currency": "GBP",
+  "subtotal": 2201.5,
+  "tax": 440.3,
+  "total": 2641.8,
+  "items": [
+   {
+    "description": "Website maintenance (monthly)",
+    "qty": 1,
+    "unit_price": 450,
+    "amount": 450
+   },
+   {
+    "description": "Office chair, ergonomic",
+    "qty": 3,
+    "unit_price": 189,
+    "amount": 567
+   },
+   {
+    "description": "Laptop repair",
+    "qty": 1,
+    "unit_price": 135,
+    "amount": 135
+   },
+   {
+    "description": "Event catering per guest",
+    "qty": 40,
+    "unit_price": 22.75,
+    "amount": 910.0
+   },
+   {
+    "description": "USB-C hub",
+    "qty": 5,
+    "unit_price": 24.9,
+    "amount": 124.5
+   },
+   {
+    "description": "Delivery and handling",
+    "qty": 1,
+    "unit_price": 15,
+    "amount": 15
+   }
+  ]
+ },
+ {
+  "file": "invoice_03.pdf",
+  "kind": "invoice",
+  "vendor": "Kestrel Logistik GmbH",
+  "invoice_number": "RE-75868",
+  "invoice_date": "2026-11-06",
+  "due_date": "2026-11-20",
+  "currency": "EUR",
+  "subtotal": 321.98,
+  "tax": 61.18,
+  "total": 383.16,
+  "items": [
+   {
+    "description": "Printer toner cartridge",
+    "qty": 2,
+    "unit_price": 64.99,
+    "amount": 129.98
+   },
+   {
+    "description": "A4 copy paper, box of 5 reams",
+    "qty": 4,
+    "unit_price": 28.5,
+    "amount": 114.0
+   },
+   {
+    "description": "Business cards, 500 pcs",
+    "qty": 2,
+    "unit_price": 39,
+    "amount": 78
+   }
+  ]
+ },
+ {
+  "file": "invoice_04.pdf",
+  "kind": "invoice",
+  "vendor": "Indus Print House (Pvt) Ltd",
+  "invoice_number": "24562",
+  "invoice_date": "2026-08-12",
+  "due_date": "2026-09-11",
+  "currency": "PKR",
+  "subtotal": 1191.0,
+  "tax": 202.47,
+  "total": 1393.47,
+  "items": [
+   {
+    "description": "A4 copy paper, box of 5 reams",
+    "qty": 4,
+    "unit_price": 28.5,
+    "amount": 114.0
+   },
+   {
+    "description": "Office chair, ergonomic",
+    "qty": 3,
+    "unit_price": 189,
+    "amount": 567
+   },
+   {
+    "description": "Consulting hours",
+    "qty": 6,
+    "unit_price": 85,
+    "amount": 510
+   }
+  ]
+ },
+ {
+  "file": "invoice_05.pdf",
+  "kind": "invoice",
+  "vendor": "Maple Leaf Catering Inc.",
+  "invoice_number": "65089",
+  "invoice_date": "2026-03-25",
+  "due_date": "2026-04-24",
+  "currency": "CAD",
+  "subtotal": 1449.0,
+  "tax": 188.37,
+  "total": 1637.37,
+  "items": [
+   {
+    "description": "Website maintenance (monthly)",
+    "qty": 1,
+    "unit_price": 450,
+    "amount": 450
+   },
+   {
+    "description": "Freight to warehouse",
+    "qty": 1,
+    "unit_price": 240,
+    "amount": 240
+   },
+   {
+    "description": "A4 copy paper, box of 5 reams",
+    "qty": 4,
+    "unit_price": 28.5,
+    "amount": 114.0
+   },
+   {
+    "description": "Business cards, 500 pcs",
+    "qty": 2,
+    "unit_price": 39,
+    "amount": 78
+   },
+   {
+    "description": "Office chair, ergonomic",
+    "qty": 3,
+    "unit_price": 189,
+    "amount": 567
+   }
+  ]
+ },
+ {
+  "file": "invoice_06.pdf",
+  "kind": "invoice",
+  "vendor": "Desert Bloom Trading LLC",
+  "invoice_number": "2026-63141",
+  "invoice_date": "2026-02-27",
+  "due_date": "2026-03-13",
+  "currency": "AED",
+  "subtotal": 1050,
+  "tax": 52.5,
+  "total": 1102.5,
+  "items": [
+   {
+    "description": "Website maintenance (monthly)",
+    "qty": 1,
+    "unit_price": 450,
+    "amount": 450
+   },
+   {
+    "description": "Social media management",
+    "qty": 1,
+    "unit_price": 600,
+    "amount": 600
+   }
+  ]
+ },
+ {
+  "file": "invoice_07.pdf",
+  "kind": "invoice",
+  "vendor": "Harbor & Pine Design Studio",
+  "invoice_number": "INV-29600",
+  "invoice_date": "2026-10-04",
+  "due_date": "2026-11-18",
+  "currency": "USD",
+  "subtotal": 1845.0,
+  "tax": 133.76,
+  "total": 1978.76,
+  "items": [
+   {
+    "description": "Logo design, 3 concepts",
+    "qty": 1,
+    "unit_price": 320,
+    "amount": 320
+   },
+   {
+    "description": "Social media management",
+    "qty": 1,
+    "unit_price": 600,
+    "amount": 600
+   },
+   {
+    "description": "Delivery and handling",
+    "qty": 1,
+    "unit_price": 15,
+    "amount": 15
+   },
+   {
+    "description": "Event catering per guest",
+    "qty": 40,
+    "unit_price": 22.75,
+    "amount": 910.0
+   }
+  ]
+ },
+ {
+  "file": "invoice_08.pdf",
+  "kind": "invoice",
+  "vendor": "Bluefin IT Services Ltd",
+  "invoice_number": "RE-37493",
+  "invoice_date": "2026-03-27",
+  "due_date": "2026-05-11",
+  "currency": "GBP",
+  "subtotal": 1614.98,
+  "tax": 323.0,
+  "total": 1937.98,
+  "items": [
+   {
+    "description": "Printer toner cartridge",
+    "qty": 2,
+    "unit_price": 64.99,
+    "amount": 129.98
+   },
+   {
+    "description": "Freight to warehouse",
+    "qty": 1,
+    "unit_price": 240,
+    "amount": 240
+   },
+   {
+    "description": "Event catering per guest",
+    "qty": 40,
+    "unit_price": 22.75,
+    "amount": 910.0
+   },
+   {
+    "description": "Delivery and handling",
+    "qty": 1,
+    "unit_price": 15,
+    "amount": 15
+   },
+   {
+    "description": "Logo design, 3 concepts",
+    "qty": 1,
+    "unit_price": 320,
+    "amount": 320
+   }
+  ]
+ },
+ {
+  "file": "invoice_09.pdf",
+  "kind": "invoice",
+  "vendor": "Northwind Office Supply LLC",
+  "invoice_number": "INV-20094",
+  "invoice_date": "2026-03-09",
+  "due_date": "2026-04-08",
+  "currency": "USD",
+  "subtotal": 1509.98,
+  "tax": 134.01,
+  "total": 1643.99,
+  "items": [
+   {
+    "description": "Business cards, 500 pcs",
+    "qty": 2,
+    "unit_price": 39,
+    "amount": 78
+   },
+   {
+    "description": "Printer toner cartridge",
+    "qty": 2,
+    "unit_price": 64.99,
+    "amount": 129.98
+   },
+   {
+    "description": "Office chair, ergonomic",
+    "qty": 3,
+    "unit_price": 189,
+    "amount": 567
+   },
+   {
+    "description": "Social media management",
+    "qty": 1,
+    "unit_price": 600,
+    "amount": 600
+   },
+   {
+    "description": "Laptop repair",
+    "qty": 1,
+    "unit_price": 135,
+    "amount": 135
+   }
+  ]
+ },
+ {
+  "file": "invoice_10.pdf",
+  "kind": "invoice",
+  "vendor": "Brightline Digital Ltd",
+  "invoice_number": "9827",
+  "invoice_date": "2026-11-13",
+  "due_date": "2026-11-27",
+  "currency": "GBP",
+  "subtotal": 553.88,
+  "tax": 110.78,
+  "total": 664.66,
+  "items": [
+   {
+    "description": "Cloud backup, 1 TB",
+    "qty": 12,
+    "unit_price": 9.99,
+    "amount": 119.88
+   },
+   {
+    "description": "Logo design, 3 concepts",
+    "qty": 1,
+    "unit_price": 320,
+    "amount": 320
+   },
+   {
+    "description": "A4 copy paper, box of 5 reams",
+    "qty": 4,
+    "unit_price": 28.5,
+    "amount": 114.0
+   }
+  ]
+ },
+ {
+  "file": "invoice_11.pdf",
+  "kind": "invoice",
+  "vendor": "Kestrel Logistik GmbH",
+  "invoice_number": "INV-28256",
+  "invoice_date": "2026-06-20",
+  "due_date": "2026-07-04",
+  "currency": "EUR",
+  "subtotal": 2676.98,
+  "tax": 508.63,
+  "total": 3185.61,
+  "items": [
+   {
+    "description": "Event catering per guest",
+    "qty": 40,
+    "unit_price": 22.75,
+    "amount": 910.0
+   },
+   {
+    "description": "Logo design, 3 concepts",
+    "qty": 1,
+    "unit_price": 320,
+    "amount": 320
+   },
+   {
+    "description": "Freight to warehouse",
+    "qty": 1,
+    "unit_price": 240,
+    "amount": 240
+   },
+   {
+    "description": "Consulting hours",
+    "qty": 6,
+    "unit_price": 85,
+    "amount": 510
+   },
+   {
+    "description": "Printer toner cartridge",
+    "qty": 2,
+    "unit_price": 64.99,
+    "amount": 129.98
+   },
+   {
+    "description": "Office chair, ergonomic",
+    "qty": 3,
+    "unit_price": 189,
+    "amount": 567
+   }
+  ]
+ },
+ {
+  "file": "invoice_12.pdf",
+  "kind": "invoice",
+  "vendor": "Indus Print House (Pvt) Ltd",
+  "invoice_number": "2026-63733",
+  "invoice_date": "2026-03-04",
+  "due_date": "2026-04-03",
+  "currency": "PKR",
+  "subtotal": 543,
+  "tax": 92.31,
+  "total": 635.31,
+  "items": [
+   {
+    "description": "Business cards, 500 pcs",
+    "qty": 2,
+    "unit_price": 39,
+    "amount": 78
+   },
+   {
+    "description": "Website maintenance (monthly)",
+    "qty": 1,
+    "unit_price": 450,
+    "amount": 450
+   },
+   {
+    "description": "Delivery and handling",
+    "qty": 1,
+    "unit_price": 15,
+    "amount": 15
+   }
+  ]
+ },
+ {
+  "file": "invoice_13.pdf",
+  "kind": "invoice",
+  "vendor": "Maple Leaf Catering Inc.",
+  "invoice_number": "47621",
+  "invoice_date": "2026-05-17",
+  "due_date": "2026-06-16",
+  "currency": "CAD",
+  "subtotal": 337.5,
+  "tax": 43.88,
+  "total": 381.38,
+  "items": [
+   {
+    "description": "Business cards, 500 pcs",
+    "qty": 2,
+    "unit_price": 39,
+    "amount": 78
+   },
+   {
+    "description": "USB-C hub",
+    "qty": 5,
+    "unit_price": 24.9,
+    "amount": 124.5
+   },
+   {
+    "description": "Laptop repair",
+    "qty": 1,
+    "unit_price": 135,
+    "amount": 135
+   }
+  ]
+ },
+ {
+  "file": "invoice_14.pdf",
+  "kind": "invoice",
+  "vendor": "Desert Bloom Trading LLC",
+  "invoice_number": "2026-96814",
+  "invoice_date": "2026-04-17",
+  "due_date": "2026-06-01",
+  "currency": "AED",
+  "subtotal": 585,
+  "tax": 29.25,
+  "total": 614.25,
+  "items": [
+   {
+    "description": "Website maintenance (monthly)",
+    "qty": 1,
+    "unit_price": 450,
+    "amount": 450
+   },
+   {
+    "description": "Laptop repair",
+    "qty": 1,
+    "unit_price": 135,
+    "amount": 135
+   }
+  ]
+ },
+ {
+  "file": "invoice_15.pdf",
+  "kind": "invoice",
+  "vendor": "Harbor & Pine Design Studio",
+  "invoice_number": "14389",
+  "invoice_date": "2026-06-12",
+  "due_date": "2026-06-26",
+  "currency": "USD",
+  "subtotal": 264.86,
+  "tax": 19.2,
+  "total": 284.06,
+  "items": [
+   {
+    "description": "Cloud backup, 1 TB",
+    "qty": 12,
+    "unit_price": 9.99,
+    "amount": 119.88
+   },
+   {
+    "description": "Delivery and handling",
+    "qty": 1,
+    "unit_price": 15,
+    "amount": 15
+   },
+   {
+    "description": "Printer toner cartridge",
+    "qty": 2,
+    "unit_price": 64.99,
+    "amount": 129.98
+   }
+  ]
+ },
+ {
+  "file": "invoice_16.pdf",
+  "kind": "invoice",
+  "vendor": "Bluefin IT Services Ltd",
+  "invoice_number": "63656",
+  "invoice_date": "2026-11-04",
+  "due_date": "2026-12-19",
+  "currency": "GBP",
+  "subtotal": 1285.0,
+  "tax": 257.0,
+  "total": 1542.0,
+  "items": [
+   {
+    "description": "Event catering per guest",
+    "qty": 40,
+    "unit_price": 22.75,
+    "amount": 910.0
+   },
+   {
+    "description": "Laptop repair",
+    "qty": 1,
+    "unit_price": 135,
+    "amount": 135
+   },
+   {
+    "description": "Freight to warehouse",
+    "qty": 1,
+    "unit_price": 240,
+    "amount": 240
+   }
+  ]
+ },
+ {
+  "file": "invoice_17.pdf",
+  "kind": "invoice",
+  "vendor": "Northwind Office Supply LLC",
+  "invoice_number": "INV-20811",
+  "invoice_date": "2026-03-06",
+  "due_date": "2026-03-21",
+  "currency": "USD",
+  "subtotal": 1506.38,
+  "tax": 133.69,
+  "total": 1640.07,
+  "items": [
+   {
+    "description": "Cloud backup, 1 TB",
+    "qty": 12,
+    "unit_price": 9.99,
+    "amount": 119.88
+   },
+   {
+    "description": "Laptop repair",
+    "qty": 1,
+    "unit_price": 135,
+    "amount": 135
+   },
+   {
+    "description": "Freight to warehouse",
+    "qty": 1,
+    "unit_price": 240,
+    "amount": 240
+   },
+   {
+    "description": "Logo design, 3 concepts",
+    "qty": 1,
+    "unit_price": 320,
+    "amount": 320
+   },
+   {
+    "description": "Office chair, ergonomic",
+    "qty": 3,
+    "unit_price": 189,
+    "amount": 567
+   },
+   {
+    "description": "USB-C hub",
+    "qty": 5,
+    "unit_price": 24.9,
+    "amount": 124.5
+   }
+  ]
+ },
+ {
+  "file": "invoice_18.pdf",
+  "kind": "invoice",
+  "vendor": "Brightline Digital Ltd",
+  "invoice_number": "BL26533",
+  "invoice_date": "2026-09-24",
+  "due_date": "2026-10-09",
+  "currency": "GBP",
+  "subtotal": 975,
+  "tax": 195.0,
+  "total": 1170.0,
+  "items": [
+   {
+    "description": "Website maintenance (monthly)",
+    "qty": 1,
+    "unit_price": 450,
+    "amount": 450
+   },
+   {
+    "description": "Consulting hours",
+    "qty": 6,
+    "unit_price": 85,
+    "amount": 510
+   },
+   {
+    "description": "Delivery and handling",
+    "qty": 1,
+    "unit_price": 15,
+    "amount": 15
+   }
+  ]
+ },
+ {
+  "file": "invoice_19.pdf",
+  "kind": "invoice",
+  "vendor": "Kestrel Logistik GmbH",
+  "invoice_number": "RE-18139",
+  "invoice_date": "2026-06-15",
+  "due_date": "2026-07-30",
+  "currency": "EUR",
+  "subtotal": 1227.38,
+  "tax": 233.2,
+  "total": 1460.58,
+  "items": [
+   {
+    "description": "Logo design, 3 concepts",
+    "qty": 1,
+    "unit_price": 320,
+    "amount": 320
+   },
+   {
+    "description": "Business cards, 500 pcs",
+    "qty": 2,
+    "unit_price": 39,
+    "amount": 78
+   },
+   {
+    "description": "Laptop repair",
+    "qty": 1,
+    "unit_price": 135,
+    "amount": 135
+   },
+   {
+    "description": "Website maintenance (monthly)",
+    "qty": 1,
+    "unit_price": 450,
+    "amount": 450
+   },
+   {
+    "description": "Cloud backup, 1 TB",
+    "qty": 12,
+    "unit_price": 9.99,
+    "amount": 119.88
+   },
+   {
+    "description": "USB-C hub",
+    "qty": 5,
+    "unit_price": 24.9,
+    "amount": 124.5
+   }
+  ]
+ },
+ {
+  "file": "invoice_20.pdf",
+  "kind": "invoice",
+  "vendor": "Indus Print House (Pvt) Ltd",
+  "invoice_number": "RE-70563",
+  "invoice_date": "2026-09-02",
+  "due_date": "2026-10-02",
+  "currency": "PKR",
+  "subtotal": 911.88,
+  "tax": 155.02,
+  "total": 1066.9,
+  "items": [
+   {
+    "description": "Cloud backup, 1 TB",
+    "qty": 12,
+    "unit_price": 9.99,
+    "amount": 119.88
+   },
+   {
+    "description": "Laptop repair",
+    "qty": 1,
+    "unit_price": 135,
+    "amount": 135
+   },
+   {
+    "description": "A4 copy paper, box of 5 reams",
+    "qty": 4,
+    "unit_price": 28.5,
+    "amount": 114.0
+   },
+   {
+    "description": "Business cards, 500 pcs",
+    "qty": 2,
+    "unit_price": 39,
+    "amount": 78
+   },
+   {
+    "description": "Website maintenance (monthly)",
+    "qty": 1,
+    "unit_price": 450,
+    "amount": 450
+   },
+   {
+    "description": "Delivery and handling",
+    "qty": 1,
+    "unit_price": 15,
+    "amount": 15
+   }
+  ]
+ },
+ {
+  "file": "invoice_21.pdf",
+  "kind": "invoice",
+  "vendor": "Maple Leaf Catering Inc.",
+  "invoice_number": "RE-67263",
+  "invoice_date": "2026-02-15",
+  "due_date": "2026-03-17",
+  "currency": "CAD",
+  "subtotal": 1447.38,
+  "tax": 188.16,
+  "total": 1635.54,
+  "items": [
+   {
+    "description": "Business cards, 500 pcs",
+    "qty": 2,
+    "unit_price": 39,
+    "amount": 78
+   },
+   {
+    "description": "Delivery and handling",
+    "qty": 1,
+    "unit_price": 15,
+    "amount": 15
+   },
+   {
+    "description": "Social media management",
+    "qty": 1,
+    "unit_price": 600,
+    "amount": 600
+   },
+   {
+    "description": "Consulting hours",
+    "qty": 6,
+    "unit_price": 85,
+    "amount": 510
+   },
+   {
+    "description": "Cloud backup, 1 TB",
+    "qty": 12,
+    "unit_price": 9.99,
+    "amount": 119.88
+   },
+   {
+    "description": "USB-C hub",
+    "qty": 5,
+    "unit_price": 24.9,
+    "amount": 124.5
+   }
+  ]
+ },
+ {
+  "file": "invoice_22.pdf",
+  "kind": "invoice",
+  "vendor": "Desert Bloom Trading LLC",
+  "invoice_number": "55609",
+  "invoice_date": "2026-04-27",
+  "due_date": "2026-06-11",
+  "currency": "AED",
+  "subtotal": 1029.88,
+  "tax": 51.49,
+  "total": 1081.37,
+  "items": [
+   {
+    "description": "Event catering per guest",
+    "qty": 40,
+    "unit_price": 22.75,
+    "amount": 910.0
+   },
+   {
+    "description": "Cloud backup, 1 TB",
+    "qty": 12,
+    "unit_price": 9.99,
+    "amount": 119.88
+   }
+  ]
+ },
+ {
+  "file": "invoice_23.pdf",
+  "kind": "invoice",
+  "vendor": "Harbor & Pine Design Studio",
+  "invoice_number": "2026-19740",
+  "invoice_date": "2026-02-25",
+  "due_date": "2026-03-12",
+  "currency": "USD",
+  "subtotal": 568.88,
+  "tax": 41.24,
+  "total": 610.12,
+  "items": [
+   {
+    "description": "Logo design, 3 concepts",
+    "qty": 1,
+    "unit_price": 320,
+    "amount": 320
+   },
+   {
+    "description": "Cloud backup, 1 TB",
+    "qty": 12,
+    "unit_price": 9.99,
+    "amount": 119.88
+   },
+   {
+    "description": "Delivery and handling",
+    "qty": 1,
+    "unit_price": 15,
+    "amount": 15
+   },
+   {
+    "description": "A4 copy paper, box of 5 reams",
+    "qty": 4,
+    "unit_price": 28.5,
+    "amount": 114.0
+   }
+  ]
+ },
+ {
+  "file": "invoice_24.pdf",
+  "kind": "invoice",
+  "vendor": "Bluefin IT Services Ltd",
+  "invoice_number": "2026-13084",
+  "invoice_date": "2026-07-07",
+  "due_date": "2026-08-06",
+  "currency": "GBP",
+  "subtotal": 777.86,
+  "tax": 155.57,
+  "total": 933.43,
+  "items": [
+   {
+    "description": "Website maintenance (monthly)",
+    "qty": 1,
+    "unit_price": 450,
+    "amount": 450
+   },
+   {
+    "description": "Printer toner cartridge",
+    "qty": 2,
+    "unit_price": 64.99,
+    "amount": 129.98
+   },
+   {
+    "description": "Business cards, 500 pcs",
+    "qty": 2,
+    "unit_price": 39,
+    "amount": 78
+   },
+   {
+    "description": "Cloud backup, 1 TB",
+    "qty": 12,
+    "unit_price": 9.99,
+    "amount": 119.88
+   }
+  ]
+ },
+ {
+  "file": "receipt_01.pdf",
+  "kind": "receipt",
+  "vendor": "Northwind Office Supply LLC",
+  "invoice_number": "385129",
+  "invoice_date": "2026-02-26",
+  "due_date": null,
+  "currency": "USD",
+  "subtotal": 748.5,
+  "tax": 66.43,
+  "total": 814.93,
+  "items": [
+   {
+    "description": "A4 copy paper, box of 5 reams",
+    "qty": 4,
+    "unit_price": 28.5,
+    "amount": 114.0
+   },
+   {
+    "description": "USB-C hub",
+    "qty": 5,
+    "unit_price": 24.9,
+    "amount": 124.5
+   },
+   {
+    "description": "Consulting hours",
+    "qty": 6,
+    "unit_price": 85,
+    "amount": 510
+   }
+  ]
+ },
+ {
+  "file": "receipt_02.pdf",
+  "kind": "receipt",
+  "vendor": "Brightline Digital Ltd",
+  "invoice_number": "990857",
+  "invoice_date": "2026-01-25",
+  "due_date": null,
+  "currency": "GBP",
+  "subtotal": 908,
+  "tax": 181.6,
+  "total": 1089.6,
+  "items": [
+   {
+    "description": "Consulting hours",
+    "qty": 6,
+    "unit_price": 85,
+    "amount": 510
+   },
+   {
+    "description": "Logo design, 3 concepts",
+    "qty": 1,
+    "unit_price": 320,
+    "amount": 320
+   },
+   {
+    "description": "Business cards, 500 pcs",
+    "qty": 2,
+    "unit_price": 39,
+    "amount": 78
+   }
+  ]
+ },
+ {
+  "file": "receipt_03.pdf",
+  "kind": "receipt",
+  "vendor": "Kestrel Logistik GmbH",
+  "invoice_number": "698312",
+  "invoice_date": "2026-11-27",
+  "due_date": null,
+  "currency": "EUR",
+  "subtotal": 1238,
+  "tax": 235.22,
+  "total": 1473.22,
+  "items": [
+   {
+    "description": "Business cards, 500 pcs",
+    "qty": 2,
+    "unit_price": 39,
+    "amount": 78
+   },
+   {
+    "description": "Logo design, 3 concepts",
+    "qty": 1,
+    "unit_price": 320,
+    "amount": 320
+   },
+   {
+    "description": "Freight to warehouse",
+    "qty": 1,
+    "unit_price": 240,
+    "amount": 240
+   },
+   {
+    "description": "Social media management",
+    "qty": 1,
+    "unit_price": 600,
+    "amount": 600
+   }
+  ]
+ },
+ {
+  "file": "receipt_04.pdf",
+  "kind": "receipt",
+  "vendor": "Indus Print House (Pvt) Ltd",
+  "invoice_number": "545977",
+  "invoice_date": "2026-08-23",
+  "due_date": null,
+  "currency": "PKR",
+  "subtotal": 1394.0,
+  "tax": 236.98,
+  "total": 1630.98,
+  "items": [
+   {
+    "description": "A4 copy paper, box of 5 reams",
+    "qty": 4,
+    "unit_price": 28.5,
+    "amount": 114.0
+   },
+   {
+    "description": "Consulting hours",
+    "qty": 6,
+    "unit_price": 85,
+    "amount": 510
+   },
+   {
+    "description": "Website maintenance (monthly)",
+    "qty": 1,
+    "unit_price": 450,
+    "amount": 450
+   },
+   {
+    "description": "Logo design, 3 concepts",
+    "qty": 1,
+    "unit_price": 320,
+    "amount": 320
+   }
+  ]
+ },
+ {
+  "file": "receipt_05.pdf",
+  "kind": "receipt",
+  "vendor": "Maple Leaf Catering Inc.",
+  "invoice_number": "940568",
+  "invoice_date": "2026-02-09",
+  "due_date": null,
+  "currency": "CAD",
+  "subtotal": 249.0,
+  "tax": 32.37,
+  "total": 281.37,
+  "items": [
+   {
+    "description": "Laptop repair",
+    "qty": 1,
+    "unit_price": 135,
+    "amount": 135
+   },
+   {
+    "description": "A4 copy paper, box of 5 reams",
+    "qty": 4,
+    "unit_price": 28.5,
+    "amount": 114.0
+   }
+  ]
+ },
+ {
+  "file": "receipt_06.pdf",
+  "kind": "receipt",
+  "vendor": "Desert Bloom Trading LLC",
+  "invoice_number": "575816",
+  "invoice_date": "2026-05-03",
+  "due_date": null,
+  "currency": "AED",
+  "subtotal": 748.5,
+  "tax": 37.42,
+  "total": 785.92,
+  "items": [
+   {
+    "description": "A4 copy paper, box of 5 reams",
+    "qty": 4,
+    "unit_price": 28.5,
+    "amount": 114.0
+   },
+   {
+    "description": "Consulting hours",
+    "qty": 6,
+    "unit_price": 85,
+    "amount": 510
+   },
+   {
+    "description": "USB-C hub",
+    "qty": 5,
+    "unit_price": 24.9,
+    "amount": 124.5
+   }
+  ]
+ },
+ {
+  "file": "receipt_07.pdf",
+  "kind": "receipt",
+  "vendor": "Harbor & Pine Design Studio",
+  "invoice_number": "214768",
+  "invoice_date": "2026-01-11",
+  "due_date": null,
+  "currency": "USD",
+  "subtotal": 1895,
+  "tax": 137.39,
+  "total": 2032.39,
+  "items": [
+   {
+    "description": "Consulting hours",
+    "qty": 6,
+    "unit_price": 85,
+    "amount": 510
+   },
+   {
+    "description": "Social media management",
+    "qty": 1,
+    "unit_price": 600,
+    "amount": 600
+   },
+   {
+    "description": "Logo design, 3 concepts",
+    "qty": 1,
+    "unit_price": 320,
+    "amount": 320
+   },
+   {
+    "description": "Website maintenance (monthly)",
+    "qty": 1,
+    "unit_price": 450,
+    "amount": 450
+   },
+   {
+    "description": "Delivery and handling",
+    "qty": 1,
+    "unit_price": 15,
+    "amount": 15
+   }
+  ]
+ },
+ {
+  "file": "receipt_08.pdf",
+  "kind": "receipt",
+  "vendor": "Bluefin IT Services Ltd",
+  "invoice_number": "427147",
+  "invoice_date": "2026-03-09",
+  "due_date": null,
+  "currency": "GBP",
+  "subtotal": 335,
+  "tax": 67.0,
+  "total": 402.0,
+  "items": [
+   {
+    "description": "Logo design, 3 concepts",
+    "qty": 1,
+    "unit_price": 320,
+    "amount": 320
+   },
+   {
+    "description": "Delivery and handling",
+    "qty": 1,
+    "unit_price": 15,
+    "amount": 15
+   }
+  ]
+ }
+]
