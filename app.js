@@ -4,7 +4,7 @@ pdfjsLib.GlobalWorkerOptions.workerSrc = new URL('./vendor/pdf.worker.min.mjs', 
 
 const X = window.InvoiceExtract, XL = window.MiniXLSX, T = window.InvoiceTables;
 const TESSERACT_URL = 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';
-const SAMPLES = ['invoice_01.pdf', 'invoice_02.pdf', 'invoice_03.pdf', 'invoice_04.pdf', 'invoice_05.pdf', 'invoice_06.pdf', 'receipt_03.pdf', 'scans/scan_02.jpg', 'scans/scan_10.jpg'];
+const SAMPLES = ['pk/pk_invoice_01.pdf', 'pk/pk_invoice_02.pdf', 'pk/pk_invoice_03.pdf', 'pk/pk_receipt_01.pdf', 'pk/scans/pk_scan_01.jpg', 'invoice_01.pdf', 'invoice_02.pdf', 'invoice_03.pdf', 'invoice_05.pdf', 'receipt_03.pdf', 'scans/scan_02.jpg', 'scans/scan_10.jpg'];
 const IMG_RE = /\.(png|jpe?g|webp|bmp|gif)$/i;
 const MAX_PAGES = 20;
 
@@ -257,6 +257,8 @@ function renderDetail() {
       <td><input class="cell num" data-k="unit_price" inputmode="decimal" value="${fmt(it.unit_price)}" aria-label="Unit price, row ${i + 1}"></td>
       <td><input class="cell num" data-k="amount" inputmode="decimal" value="${fmt(it.amount)}" aria-label="Amount, row ${i + 1}"></td>
       <td><button class="del" type="button" data-del="${i}" title="Remove row" aria-label="Remove row ${i + 1}">×</button></td></tr>`).join('');
+  const PK_FIELDS = [['seller_ntn', 'Supplier NTN'], ['seller_strn', 'Supplier STRN'], ['buyer_ntn', 'Buyer NTN'], ['buyer_strn', 'Buyer STRN'], ['fbr_invoice_number', 'FBR invoice no.']];
+  const pkBox = T.isPk(r) ? `<div class="pk"><b>Pakistan sales tax</b>${r.tax_rate != null ? ` · rate ${esc(r.tax_rate)}%` : ''}<div class="pk-grid">${PK_FIELDS.map(([k, l]) => `<label class="field">${l}<input class="cell" data-dfield="${k}" value="${esc(r[k] || '')}" aria-label="${l}"></label>`).join('')}</div></div>` : '';
   const check = (v, okText, badText) => `<li><span class="ic ${v === true ? 'ok' : v === false ? 'warn' : 'na'}" aria-hidden="true">${v === true ? '✓' : v === false ? '!' : '–'}</span><span>${v === false ? badText : okText}${v == null ? ' (not enough data to check)' : ''}</span></li>`;
   el.innerHTML = `
     <div>
@@ -267,6 +269,7 @@ function renderDetail() {
       <h3>${esc(r.vendor || 'Vendor not found')}</h3>
       <p class="meta">Invoice ${esc(r.invoice_number || 'number not found')} · ${esc(r.invoice_date || 'no date')}${r.due_date ? ' · due ' + esc(r.due_date) : ''} · total ${esc(cur)}${r.total != null ? money(r.total) : '?'}${doc.warn ? ' · ' + esc(doc.warn) : ''}</p>
       <label class="field">Due date <input class="cell" type="date" data-dfield="due_date" value="${esc(r.due_date || '')}" aria-label="Due date"></label>
+      ${pkBox}
       <table class="items">
         <colgroup><col><col style="width:72px"><col style="width:112px"><col style="width:112px"><col style="width:40px"></colgroup>
         <thead><tr><th>Description</th><th class="num">Qty</th><th class="num">Unit price</th><th class="num">Amount</th><th></th></tr></thead>
@@ -277,6 +280,7 @@ function renderDetail() {
         ${check(c.items_match_subtotal, `Line items add up to the subtotal (${money(c.items_total || 0)})`, `Line items add up to ${money(c.items_total || 0)}, but the subtotal is ${r.subtotal != null ? money(r.subtotal) : 'missing'}`)}
         ${check(c.subtotal_plus_tax_matches_total, `Subtotal + tax = total (${r.subtotal != null ? money(r.subtotal) : '?'} + ${money(r.tax || 0)} = ${r.total != null ? money(r.total) : '?'})`, `Subtotal + tax is ${money((r.subtotal || 0) + (r.tax || 0))}, but the total is ${r.total != null ? money(r.total) : 'missing'}`)}
         ${check(c.rows_multiply, 'Every row: qty × unit price = amount', 'At least one row where qty × unit price is not the amount')}
+        ${r.tax_rate != null ? check(c.tax_matches_rate, `Tax is ${esc(r.tax_rate)}% of the subtotal`, `Tax ${money(r.tax || 0)} is not ${esc(r.tax_rate)}% of the subtotal (${r.subtotal != null ? money(r.subtotal * r.tax_rate / 100) : '?'})`) : ''}
       </ul>
       ${r.notes && r.notes.length ? `<div class="fixes"><b>Fixed automatically</b><ul>${r.notes.map(n => `<li>${esc(n)}</li>`).join('')}</ul></div>` : ''}
       <details class="raw"><summary>Text read from the document (${doc.lines.length} lines)</summary><pre>${esc(doc.lines.map(l => l.text).join('\n'))}</pre></details>
@@ -349,9 +353,11 @@ function download(name, data, type) {
   setTimeout(() => URL.revokeObjectURL(url), 4000);
 }
 $('xlsx').addEventListener('click', () => {
-  const { invoices, items } = T.tables(doneDocs());
-  download(`invoices-${stamp()}.xlsx`, XL.build([{ name: 'Invoices', columns: T.invoiceColumns, rows: invoices }, { name: 'Line items', columns: T.itemColumns, rows: items }]), 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
-  toast(`Excel file saved: ${invoices.length} documents, ${items.length} line items`);
+  const { invoices, items, register } = T.tables(doneDocs());
+  const sheets = [{ name: 'Invoices', columns: T.invoiceColumns, rows: invoices }, { name: 'Line items', columns: T.itemColumns, rows: items }];
+  if (register.length) sheets.push({ name: 'Sales tax register', columns: T.registerColumns, rows: register });
+  download(`invoices-${stamp()}.xlsx`, XL.build(sheets), 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+  toast(`Excel file saved: ${invoices.length} documents, ${items.length} line items${register.length ? `, ${register.length} in the sales tax register` : ''}`);
 });
 $('csv').addEventListener('click', () => { const { invoices } = T.tables(doneDocs()); download(`invoices-${stamp()}.csv`, XL.csv(T.invoiceColumns, invoices), 'text/csv;charset=utf-8'); });
 $('csvItems').addEventListener('click', () => { const { items } = T.tables(doneDocs()); download(`line-items-${stamp()}.csv`, XL.csv(T.itemColumns, items), 'text/csv;charset=utf-8'); });

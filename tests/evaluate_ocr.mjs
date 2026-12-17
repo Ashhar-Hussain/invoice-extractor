@@ -12,7 +12,9 @@ const dir = path.join(here, '..', 'samples');
 const truth = Object.fromEntries(JSON.parse(fs.readFileSync(path.join(dir, 'ground_truth.json'), 'utf8')).map(t => [t.file, t]));
 const scans = JSON.parse(fs.readFileSync(path.join(dir, 'scans', 'index.json'), 'utf8'));
 
-const worker = await createWorker('eng', 1, { cachePath: path.join(here, '..', '.cache') });
+const opts = { cachePath: path.join(here, '..', '.cache') };
+if (process.env.TESS_LANG_PATH) Object.assign(opts, { langPath: process.env.TESS_LANG_PATH, gzip: true });   // local copy of the English data
+const worker = await createWorker('eng', 1, opts);
 const score = newScore(); let fails = []; const t0 = Date.now();
 for (const s of scans) {
   const { data } = await worker.recognize(path.join(dir, 'scans', s.file), { rotateAuto: true }, { blocks: true });

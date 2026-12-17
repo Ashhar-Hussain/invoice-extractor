@@ -6,7 +6,9 @@
 
 Turn invoice and receipt PDFs or phone photos into clean spreadsheet rows. It finds the vendor, invoice number, dates, currency, line items, tax and totals. Every document gets a math check. Then you export to Excel, CSV or JSON.
 
-**Live demo: [invoice-receipt-extractor.netlify.app](https://invoice-receipt-extractor.netlify.app)**. Click "Try 9 sample documents", or drop your own files. Everything runs in your browser and files never leave your device.
+For **Pakistani sales tax invoices** it also reads the supplier's and buyer's NTN and STRN, the FBR invoice number and the sales tax rate, and builds a **sales tax register** sheet ([details](#pakistan-sales-tax-invoices)).
+
+**Live demo: [invoice-receipt-extractor.netlify.app](https://invoice-receipt-extractor.netlify.app)**. Click "Try 12 sample documents", or drop your own files. Everything runs in your browser and files never leave your device.
 
 ![Invoice and receipt extractor](assets/cover.png)
 
@@ -18,7 +20,10 @@ Turn invoice and receipt PDFs or phone photos into clean spreadsheet rows. It fi
 | Invoice number | `Invoice No.`, `Invoice #`, `Receipt No.`, `Rechnung Nr.` and similar |
 | Invoice date, due date | ISO, `13/11/2026`, `02/26/2026`, `5 Mar 2026`, `March 5, 2026`, `12. Okt 2026`; day/month order is chosen from the currency and the values |
 | Currency | from symbols and codes: USD, GBP, EUR, PKR, CAD, AED, INR, AUD |
-| Subtotal, tax, total | VAT, GST, HST, Sales Tax, MwSt.; US (`1,234.56`) and European (`1.234,56`) number formats |
+| Subtotal, tax, total | VAT, GST, HST, Sales Tax, MwSt., `Value Excl. Sales Tax`, `Value Incl. Sales Tax`; US (`1,234.56`), European (`1.234,56`) and Pakistani (`Rs. 1,250.00`, `1,250/-`) number formats |
+| Tax rate | from the tax line, e.g. `Sales Tax @ 18%`, `VAT 20%` |
+| NTN, STRN (supplier and buyer) | `NTN: 1234567-8` or a 13-digit CNIC-style NTN; `STRN: 32-77-8761-263-45` with or without dashes |
+| FBR invoice number | `FBR Invoice No.` / `FBR Invoice #` on digital invoices and till receipts |
 | Line items | description, quantity, unit price and amount, from tables or till-receipt lines like `2 x 9.99   19.98` |
 
 ## The math check
@@ -31,25 +36,41 @@ Each document is checked three ways:
 
 A document that passes shows **✓ Adds up**. One that fails shows **! Check** and says which test failed, so a person looks at it before export. When OCR misreads a number, the extractor repairs it with the math. For example, a tax of `T37::39` read from a blurry receipt becomes `137.39`, because that equals total minus subtotal and matches the printed 7.25% rate. Every repair is listed under "Fixed automatically", and every field stays editable.
 
+## Pakistan sales tax invoices
+
+Since 2025, FBR requires every sales tax registered business to issue digital invoices. Much of the paper still has to be typed in: purchase invoices from suppliers, till receipts, older bills. This mode reads those documents.
+
+- **Supplier or buyer?** A number labelled `Buyer NTN` or `Supplier STRN` is placed by its label. Otherwise the page layout decides: numbers under a `Buyer`, `Bill To` or `Customer` block, in that block's column, are the buyer's; the rest are the supplier's.
+- **Sales tax check.** Besides the three math checks, the tax must equal the printed rate of the value excluding sales tax (to the nearest rupee).
+- **OCR fixes.** On phone photos, the `DI` in an FBR invoice number is often read as `D1`; it is corrected.
+- **Sales tax register.** The Excel file gets a third sheet with one row per sales tax invoice: invoice date and number, FBR invoice number, supplier, supplier and buyer NTN and STRN, value excluding sales tax, rate, sales tax, value including sales tax, and the math check.
+
+The app does not send anything to FBR. It prepares the data; reporting invoices to FBR goes through FBR's own system or a licensed integrator.
+
 ## Accuracy
 
-Tested on 42 documents with an answer key ([`samples/ground_truth.json`](samples/ground_truth.json)):
+Tested on 63 documents with answer keys ([`samples/ground_truth.json`](samples/ground_truth.json), [`samples/pk/ground_truth.json`](samples/pk/ground_truth.json)):
 
 | Input | Documents | Fields right | Result file |
 |---|---|---|---|
 | Text PDFs: 24 invoices in 3 layouts and 8 till receipts | 32 | **280 / 280** | [`tests/results_text_pdfs.json`](tests/results_text_pdfs.json) |
 | Phone-style scans: tilted up to 1.6°, tinted, noisy, blurred, JPEG | 10 | **86 / 86** | [`tests/results_scans.json`](tests/results_scans.json) |
+| Pakistani sales tax invoices in 3 layouts and 4 till receipts, text PDFs (also scored: tax rate, supplier and buyer NTN and STRN, FBR invoice number) | 16 | **224 / 224** | [`tests/results_pk_text_pdfs.json`](tests/results_pk_text_pdfs.json) |
+| Phone-style scans of 5 of the Pakistani documents | 5 | **69 / 70** | [`tests/results_pk_scans.json`](tests/results_pk_scans.json) |
+
+The one miss: OCR read the invoice number `SI-0193` as `SI1-0193`. The math check cannot catch a wrong ID, which is why ID fields stay editable.
 
 A document's line items count as right only if every row's description, quantity, unit price and amount are all exact. OCR takes about 1 second per page.
 
-The test documents are made-up businesses in 6 currencies, generated by [`tools/make_samples.py`](tools/make_samples.py) and [`tools/make_scans.py`](tools/make_scans.py). Real invoices vary more than three layouts. That is why the app shows the math check and keeps every field editable instead of claiming perfection. Both tests run on every push in [GitHub Actions](https://github.com/Ashhar-Hussain/invoice-extractor/actions).
+The test documents are made-up businesses in 6 currencies, generated by [`tools/make_samples.py`](tools/make_samples.py), [`tools/make_samples_pk.py`](tools/make_samples_pk.py) and the two scan scripts. Every NTN, STRN and FBR number in them is made up. Real invoices vary more than three layouts. That is why the app shows the math check and keeps every field editable instead of claiming perfection. Both tests run on every push in [GitHub Actions](https://github.com/Ashhar-Hussain/invoice-extractor/actions).
 
 Reproduce:
 
 ```bash
 npm ci
-npm test            # unit tests + the 32 text PDFs (fails below 99%)
+npm test            # unit tests + the 32 and 16 text PDFs (fails below 99%)
 npm run eval:ocr    # the 10 scans through Tesseract OCR
+npm run eval:pk     # the Pakistani PDFs and their 5 scans
 ```
 
 ## How it works
@@ -83,7 +104,8 @@ const X = require('./src/extract.js');            // browser: <script src="src/e
 const lines = X.buildLines(items);                 // items: [{ str, x, y, w, h, page }] from pdf.js
 // or from OCR: X.buildLines(X.fromTesseract(tesseractData), { yDown: true })
 const result = X.extract(lines);
-// { vendor, invoice_number, invoice_date, due_date, currency, subtotal, tax, total, items: [...], checks: {...}, notes: [...] }
+// { vendor, invoice_number, invoice_date, due_date, currency, subtotal, tax, total, tax_rate,
+//   seller_ntn, seller_strn, buyer_ntn, buyer_strn, fbr_invoice_number, items: [...], checks: {...}, notes: [...] }
 ```
 
 ## Project layout
@@ -95,14 +117,15 @@ src/tables.js                    export tables and check status
 src/xlsx.js                      dependency-free Excel and CSV writer
 bin/invoice-extract.mjs          command-line tool
 tests/                           unit tests, accuracy tests and their results
-samples/                         32 PDFs, 10 scans and the answer key
+samples/                         32 PDFs, 10 scans and the answer key; samples/pk: 16 Pakistani PDFs, 5 scans and their key
 tools/                           scripts that generate the samples and scans
 vendor/                          pdf.js 4.10.38
 ```
 
 ## Limits
 
-- Tuned on three invoice layouts and one receipt layout. New layouts can need a new label or header pattern, which usually takes minutes to add and test.
+- Tuned on three invoice layouts and one receipt layout, plus three Pakistani sales tax layouts and one till receipt. New layouts can need a new label or header pattern, which usually takes minutes to add and test.
+- Pakistani invoices with sales tax per line (columns for value, rate, tax and value including tax), further tax and withholding tax are not read yet.
 - OCR is English only. Other languages need their Tesseract language data.
 - Handwriting is not supported.
 - Up to 20 pages per PDF are read in the browser.

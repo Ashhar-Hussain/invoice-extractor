@@ -1,0 +1,27 @@
+[
+ {
+  "file": "pk_scan_01.jpg",
+  "source": "pk_invoice_01.pdf",
+  "tilt_degrees": -1.02
+ },
+ {
+  "file": "pk_scan_02.jpg",
+  "source": "pk_invoice_02.pdf",
+  "tilt_degrees": -0.06
+ },
+ {
+  "file": "pk_scan_03.jpg",
+  "source": "pk_invoice_03.pdf",
+  "tilt_degrees": 0.56
+ },
+ {
+  "file": "pk_scan_04.jpg",
+  "source": "pk_receipt_01.pdf",
+  "tilt_degrees": 0.75
+ },
+ {
+  "file": "pk_scan_05.jpg",
+  "source": "pk_receipt_02.pdf",
+  "tilt_degrees": -0.91
+ }
+]

@@ -1,0 +1,24 @@
+{
+ "input": "Pakistani sales tax invoices and receipts, text PDFs",
+ "n_docs": 16,
+ "per_field": {
+  "vendor": "16/16",
+  "invoice_number": "16/16",
+  "invoice_date": "16/16",
+  "due_date": "0/0",
+  "currency": "16/16",
+  "subtotal": "16/16",
+  "tax": "16/16",
+  "total": "16/16",
+  "items": "16/16",
+  "tax_rate": "16/16",
+  "seller_ntn": "16/16",
+  "seller_strn": "16/16",
+  "buyer_ntn": "16/16",
+  "buyer_strn": "16/16",
+  "fbr_invoice_number": "16/16"
+ },
+ "correct": 224,
+ "total": 224,
+ "accuracy": 1
+}

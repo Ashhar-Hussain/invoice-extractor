@@ -1,17 +1,18 @@
 {
   "name": "invoice-extractor",
   "version": "1.0.0",
-  "description": "Extract vendor, invoice number, dates, line items, tax and totals from invoice and receipt PDFs and photos, check the math, and export to Excel. Runs in the browser or from the command line.",
+  "description": "Extract vendor, invoice number, dates, line items, tax and totals from invoice and receipt PDFs and photos, check the math, and export to Excel. Reads Pakistani sales tax invoices (NTN, STRN, FBR invoice number). Runs in the browser or from the command line.",
   "main": "src/extract.js",
   "bin": { "invoice-extract": "bin/invoice-extract.mjs" },
   "scripts": {
-    "test": "node --test tests/unit.test.mjs && node tests/evaluate.mjs --strict",
+    "test": "node --test tests/unit.test.mjs tests/pk.test.mjs && node tests/evaluate.mjs --strict && node tests/evaluate_pk.mjs --strict",
     "eval": "node tests/evaluate.mjs --fails",
     "eval:ocr": "node tests/evaluate_ocr.mjs --fails",
-    "samples": "python3 tools/make_samples.py && python3 tools/make_scans.py",
+    "eval:pk": "node tests/evaluate_pk.mjs --ocr --fails",
+    "samples": "python3 tools/make_samples.py && python3 tools/make_scans.py && python3 tools/make_samples_pk.py && python3 tools/make_scans_pk.py",
     "start": "python3 -m http.server 8080"
   },
-  "keywords": ["invoice", "receipt", "ocr", "pdf", "data-extraction", "excel", "accounts-payable", "tesseract", "pdfjs"],
+  "keywords": ["invoice", "receipt", "ocr", "pdf", "data-extraction", "excel", "accounts-payable", "tesseract", "pdfjs", "pakistan", "fbr", "sales-tax", "ntn", "strn"],
   "author": "Ashhar Hussain",
   "license": "MIT",
   "repository": { "type": "git", "url": "https://github.com/Ashhar-Hussain/invoice-extractor.git" },

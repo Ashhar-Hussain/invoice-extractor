@@ -74,7 +74,8 @@
 
   function parseNumber(token, style) {
     if (token == null) return null;
-    let s = String(token).replace(/[^\d.,()\-]/g, '');
+    // drop currency words first, so the dot in "Rs. 1,250.00" is not read as a decimal point
+    let s = String(token).replace(/[A-Za-z]+\.?/g, ' ').replace(/[^\d.,()\-]/g, '');
     const neg = /^\(.*\)$/.test(s) || s.startsWith('-');
     s = s.replace(/[()\-]/g, '');
     if (!/\d/.test(s)) return null;
@@ -105,7 +106,8 @@
       if (digits.length > 13) continue;
       const v = parseNumber(tok, style);
       if (v == null) continue;
-      out.push({ value: v, token: tok.trim(), index: m.index, hasDecimals: /[.,]\d{2}\)?(\s?(€|[A-Z]{3}))?$/.test(tok.trim()), hasSymbol: /[$£€¥₹]|[A-Z]{3}|Rs/.test(tok) });
+      // "/-" after a number is the Pakistani way of closing an amount ("Rs. 125,000/-")
+      out.push({ value: v, token: tok.trim(), index: m.index, hasDecimals: /[.,]\d{2}\)?(\s?(€|[A-Z]{3}))?$/.test(tok.trim()), hasSymbol: /[$£€¥₹]|[A-Z]{3}|Rs/.test(tok) || /^\s?\/-/.test(after) });
     }
     return out;
   }
@@ -140,10 +142,10 @@
     number: /\b(?:tax\s+)?(?:invoice|inv|bill|receipt|rechnung|order)\s*(?:no|nr|number|num|#|id)\b\.?|\binvoice\s*#|\brechnungs?nummer\b/i,
     due: /\b(?:due\s*date|payment\s*due|due\s*by|due|f[äa]llig(?:keit)?)\b/i,
     date: /\b(?:invoice\s*date|date\s*of\s*issue|issue\s*date|issued(?:\s*on)?|datum|date)\b/i,
-    subtotal: /\b(?:sub[\s-]?total|net\s*(?:amount|total)|zwischensumme|nettobetrag|summe\s*netto)\b/i,
-    total: /\b(?:grand\s*total|total\s*due|amount\s*due|balance\s*due|total\s*amount|amount\s*payable|total(?:\s+[A-Z]{3})?|gesamt(?:betrag)?|endbetrag)\b/i,
+    subtotal: /\b(?:sub[\s-]?total|net\s*(?:amount|total)|zwischensumme|nettobetrag|summe\s*netto|(?:value|amount)\s*(?:excl(?:uding|usive\s*of)?|before|without)\b\.?\s*(?:of\s*)?(?:sales\s*tax|s\.?\s?t\b\.?|gst|tax)|taxable\s*(?:value|amount))/i,
+    total: /\b(?:grand\s*total|total\s*due|amount\s*due|balance\s*due|total\s*amount|amount\s*payable|net\s*payable|(?:value|amount)\s*incl(?:uding|usive\s*of)?\b\.?\s*(?:of\s*)?(?:sales\s*tax|s\.?\s?t\b\.?|gst|tax)|total(?:\s+[A-Z]{3})?|gesamt(?:betrag)?|endbetrag)\b/i,
     tax: /\b(?:vat|gst|hst|pst|qst|sales\s*tax|mwst|ust|tax)\b/i,
-    title: /^(?:tax\s+)?(?:invoice|receipt|rechnung|bill|quote|estimate)(?:\s*\/\s*\w+)?$/i,
+    title: /^(?:(?:sales\s+)?tax\s+|commercial\s+|sales\s+)?(?:invoice|receipt|rechnung|bill|quote|estimate)(?:\s*\/\s*\w+)?$/i,
     header: { desc: /\b(description|item|service|product|details|particulars)\b/i, qty: /\b(qty|quantity|hrs|hours|units?|menge)\b/i, price: /\b(price|rate|unit|cost|preis)\b/i, amount: /\b(amount|total|line\s*total|betrag)\b/i },
   };
   const COMPANY = /\b(llc|l\.l\.c|ltd|limited|inc|corp|corporation|gmbh|ag|co\.|company|plc|pvt|studio|services|trading|house|group|solutions|store|shop|bv|sarl|srl)\b/i;
@@ -179,16 +181,99 @@
     return best[1] > 0 ? best[0] : null;
   }
 
+  // ---------- Pakistan sales tax: NTN, STRN and the FBR invoice number ----------
+  const PK = {
+    ntn: /\b(?:NTN|N\.T\.N\.?|national\s+tax\s+(?:no|number))(?:\s*(?:no|number|#)\b\.?)?/gi,
+    strn: /\b(?:STRN|S\.T\.R\.N\.?|GST\s*(?:reg(?:istration)?\.?\s*)?(?:no|number|#)|sales\s*tax\s*reg(?:istration|n)?\.?(?:\s*(?:no|number|#)\b\.?)?)/gi,
+    fbr: /\bFBR\s*(?:digital\s*)?(?:invoice|inv)\.?\s*(?:no|number|#|id)\b\.?|\bFBR\s*(?:invoice\s*)?#/i,
+    buyerHead: /^(?:buyer|customer|bill(?:ed)?\s*to|sold\s*to|purchaser|recipient)(?:'s)?\b/i,
+    sellerHead: /^(?:supplier|seller|vendor|from)(?:'s)?\b/i,
+    buyerWord: /\b(?:buyer|customer|purchaser|recipient)(?:'s)?\s*$/i,
+    sellerWord: /\b(?:supplier|seller|vendor)(?:'s)?\s*$/i,
+  };
+  // NTN: 7 digits and a check digit (1234567-8), or a 13-digit CNIC-style number for individuals
+  function ntnValue(s) {
+    let m = String(s || '').match(/(?:^|[^\d])(\d{5})\s?-\s?(\d{7})\s?-\s?(\d)(?!\d)/);
+    if (m) return `${m[1]}-${m[2]}-${m[3]}`;
+    m = String(s || '').match(/(?:^|[^\d])(\d{7})\s?-?\s?(\d)(?!\d)/);
+    return m ? `${m[1]}-${m[2]}` : null;
+  }
+  // STRN: 13 digits, often printed as 32-77-8761-263-45
+  function strnValue(s) {
+    const m = String(s || '').match(/(?:^|[^\d])(\d{2})[\s-]?(\d{2})[\s-]?(\d{4})[\s-]?(\d{3})[\s-]?(\d{2})(?!\d)/);
+    return m ? m.slice(1).join('') : null;
+  }
+  // Every NTN/STRN label in a line, with the text that follows it (up to the next label).
+  function taxIdsIn(line) {
+    const out = [];
+    line.segments.forEach((seg, j) => {
+      const marks = [];
+      for (const kind of ['ntn', 'strn']) {
+        PK[kind].lastIndex = 0;
+        let m;
+        while ((m = PK[kind].exec(seg.text))) marks.push({ kind, start: m.index, end: m.index + m[0].length });
+      }
+      marks.sort((a, b) => a.start - b.start);
+      marks.forEach((mk, k) => {
+        if (marks.some(o => o !== mk && o.start <= mk.start && o.end >= mk.end && (o.end - o.start) > (mk.end - mk.start))) return;   // "STRN" inside a longer label
+        const stop = marks.slice(k + 1).find(o => o.start >= mk.end);
+        let val = seg.text.slice(mk.end, stop ? stop.start : undefined).replace(/^[\s:#.\-–|]+/, '');
+        if (!/\d/.test(val) && line.segments[j + 1]) val = line.segments[j + 1].text;
+        const v = mk.kind === 'ntn' ? ntnValue(val) : strnValue(val);
+        if (v) out.push({ kind: mk.kind, value: v, x: seg.x0, prefix: seg.text.slice(0, mk.start) });
+      });
+    });
+    return out;
+  }
+  // Where the buyer block starts ("Buyer", "Bill To", "Customer") and where a "Supplier" heading sits.
+  function partyHeadings(lines) {
+    let hb = -1, hx = null, sx = null;
+    lines.forEach((l, i) => l.segments.forEach(s => {
+      if (hb < 0 && PK.buyerHead.test(s.text.trim())) { hb = i; hx = s.x0; }
+      if (sx == null && PK.sellerHead.test(s.text.trim())) sx = s.x0;
+    }));
+    return { hb, hx, sx };
+  }
+  function inBuyerBlock(heads, li, x, h) {
+    if (heads.hb < 0 || li <= heads.hb) return false;
+    return heads.sx != null ? Math.abs(x - heads.hx) < Math.abs(x - heads.sx) : Math.abs(x - heads.hx) <= Math.max(4, h * 3);
+  }
+  function pakistanFields(lines, res, vendorX) {
+    const { hb, hx, sx } = partyHeadings(lines);
+    const anchor = sx != null ? sx : vendorX;
+    lines.forEach((l, i) => {
+      for (const id of taxIdsIn(l)) {
+        let role;
+        if (PK.buyerWord.test(id.prefix)) role = 'buyer';
+        else if (PK.sellerWord.test(id.prefix)) role = 'seller';
+        else if (hb >= 0 && i >= hb) {
+          const tol = Math.max(2, (l.h || 10) * 0.5);
+          role = anchor == null || Math.abs(id.x - hx) <= Math.abs(id.x - anchor) + tol ? 'buyer' : 'seller';
+        } else role = 'seller';
+        const key = `${role}_${id.kind}`;
+        if (res[key] == null) res[key] = id.value;
+      }
+      if (res.fbr_invoice_number == null) {
+        const v = valueAfterLabel(l, PK.fbr);
+        const m = v && v.match(/[A-Za-z0-9][A-Za-z0-9\-]{9,40}/);
+        if (m && (m[0].match(/\d/g) || []).length >= 6) res.fbr_invoice_number = m[0].replace(/^(\d{7})D[1Il|]/, '$1DI');
+      }
+    });
+  }
+
   // ---------- main ----------
   function extract(lines) {
     const all = lines.map(l => l.text).join('\n');
     const style = decimalStyle(all);
     const currency = detectCurrency(all);
     const prefer = currency === 'USD' ? 'mdy' : 'dmy';
-    const res = { vendor: null, invoice_number: null, invoice_date: null, due_date: null, currency, subtotal: null, tax: null, total: null, items: [], notes: [] };
+    const res = { vendor: null, invoice_number: null, invoice_date: null, due_date: null, currency, subtotal: null, tax: null, total: null, tax_rate: null,
+      seller_ntn: null, seller_strn: null, buyer_ntn: null, buyer_strn: null, fbr_invoice_number: null, items: [], notes: [] };
 
-    // invoice number
-    for (const line of lines) {
+    // invoice number (the FBR number printed on Pakistani digital invoices is read separately)
+    for (const line0 of lines) {
+      const segs = line0.segments.filter(s => !PK.fbr.test(s.text));
+      const line = { segments: segs, text: segs.map(s => s.text).join('  ') };
       const v = valueAfterLabel(line, L.number);
       if (v) {
         const m = v.match(/[A-Za-z]{0,6}[-\/]?[A-Za-z0-9]*\d[A-Za-z0-9\-\/]*/);
@@ -274,7 +359,7 @@
       }
       if (hdr >= 0 && line.segments.length >= 3 && nums.length >= 2) {
         const segs = line.segments;
-        const NUMERIC = /^\(?-?(?:[A-Z]{3}\s?|CA\$|Rs\.?\s?)?[$£€¥₹]?\s?\d[\d.,'\u00a0]*\)?\s?(?:€|[A-Z]{3})?$/;
+        const NUMERIC = /^\(?-?(?:[A-Z]{3}\s?|CA\$|Rs\.?\s?)?[$£€¥₹]?\s?\d[\d.,'\u00a0]*\)?\s?(?:€|[A-Z]{3}|\/-)?$/;
         const numSegs = segs.filter(s => NUMERIC.test(s.text.trim()));
         const descSegs = segs.filter(s => !numSegs.includes(s));
         const vals = numSegs.map(s => ({ value: parseNumber(s.text, style) }));
@@ -286,24 +371,45 @@
     }
 
     // vendor: largest text near the top that is not a title, label, date or amount
-    const top = lines.filter(l => l.page === lines[0].page && l.rel <= 0.3);
+    const heads = partyHeadings(lines);
     const cand = [];
-    for (const l of top) {
+    for (const [li, l] of lines.entries()) {
+      if (l.page !== lines[0].page || l.rel > 0.3) continue;
       for (const s of l.segments) {
         const t = s.text.trim();
         if (t.length < 3 || L.title.test(t) || L.number.test(t) || L.date.test(t) || /^bill\s*to|^ship\s*to|^sold\s*to/i.test(t)) continue;
         if (findDate(t, prefer) || amounts(t, style).length && !/[A-Za-z]{3,}/.test(t)) continue;
-        if (/^(tel|phone|email|e-mail|www\.|http|vat\s*no|tax\s*id)/i.test(t)) continue;
-        cand.push({ t, h: s.h || l.h || 10, company: COMPANY.test(t), rel: l.rel });
+        if (/^(tel|phone|email|e-mail|www\.|http|vat\s*no|tax\s*id|ntn|n\.t\.n|strn|s\.t\.r\.n|gst\s*reg|sales\s*tax\s*reg|fbr|pos\s*id|cnic)/i.test(t)) continue;
+        if (/^(supplier|seller|vendor|buyer|customer|purchaser|recipient)(?:'s)?(?:\s*(?:name|details|information))?\s*:?$/i.test(t)) continue;
+        cand.push({ t, h: s.h || l.h || 10, company: COMPANY.test(t), rel: l.rel, x: s.x0, buyerSide: inBuyerBlock(heads, li, s.x0, s.h || l.h || 10) });
       }
     }
+    let vendorX = null;
+    if (cand.some(c => c.buyerSide) && cand.some(c => !c.buyerSide)) cand.splice(0, cand.length, ...cand.filter(c => !c.buyerSide));
     if (cand.length) {
       cand.sort((a, b) => (b.h - a.h) || (b.company - a.company) || (a.rel - b.rel));
       const withCo = cand.filter(c => c.company && c.h >= cand[0].h * 0.8);
-      res.vendor = (withCo[0] || cand[0]).t.replace(/^(from|vendor|seller|supplier)\s*:\s*/i, '');
+      const best = withCo[0] || cand[0];
+      res.vendor = best.t.replace(/^(from|vendor|seller|supplier)\s*:\s*/i, '');
+      vendorX = best.x;
     }
 
+    // Pakistan sales tax fields
+    res.tax_rate = taxRate;
+    pakistanFields(lines, res, vendorX);
+
     // fill gaps and check the arithmetic
+    if (res.subtotal != null && res.items.length) {
+      const sum0 = res.items.reduce((s, it) => s + (it.amount || 0), 0);
+      const bad = res.items.filter(it => it.qty != null && it.unit_price != null && it.amount != null && !close(it.qty * it.unit_price, it.amount));
+      if (!close(sum0, res.subtotal) && bad.length === 1) {
+        const it = bad[0], fixed = r2(it.qty * it.unit_price);
+        if (close(sum0 - it.amount + fixed, res.subtotal)) {
+          res.notes.push(`Amount for "${it.description}" read as ${it.amount} did not equal quantity × price; corrected to ${fixed}, which also makes the items add up to the subtotal.`);
+          it.amount = fixed;
+        }
+      }
+    }
     const sumItems = res.items.reduce((s, it) => s + (it.amount || 0), 0);
     if (res.subtotal == null && res.items.length) { res.subtotal = Math.round(sumItems * 100) / 100; res.notes.push('Subtotal computed from the line items.'); }
     if (res.subtotal != null && res.total != null && !close(res.subtotal + (res.tax || 0), res.total)) {
@@ -329,6 +435,8 @@
       items_match_subtotal: res.items.length && res.subtotal != null ? close(sumItems, res.subtotal) : null,
       subtotal_plus_tax_matches_total: res.subtotal != null && res.total != null ? close(res.subtotal + (res.tax || 0), res.total) : null,
       rows_multiply: res.items.length ? res.items.every(it => it.qty == null || it.unit_price == null || it.amount == null || close(it.qty * it.unit_price, it.amount)) : null,
+      // tax is the printed rate of the subtotal (to the nearest whole unit, as rupee invoices round)
+      tax_matches_rate: res.tax_rate != null && res.subtotal != null && res.tax != null && isFinite(res.tax_rate) ? Math.abs(res.subtotal * res.tax_rate / 100 - res.tax) <= Math.max(1, Math.abs(res.tax) * 0.001) : null,
       items_total: Math.round(sumItems * 100) / 100,
     };
   }
@@ -348,5 +456,5 @@
     return items;
   }
 
-  return { buildLines, extract, checks, fromTesseract, parseNumber, findDate, amounts, detectCurrency, decimalStyle };
+  return { buildLines, extract, checks, fromTesseract, parseNumber, findDate, amounts, detectCurrency, decimalStyle, ntnValue, strnValue };
 });

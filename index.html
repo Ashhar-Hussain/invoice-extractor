@@ -36,7 +36,7 @@
   <section class="hero">
     <p class="eyebrow"><span class="dot"></span> Runs in your browser · files never leave your device</p>
     <h1>Invoices and receipts to clean<br><span class="grad">spreadsheet rows</span>, in seconds.</h1>
-    <p class="lede">Drop PDFs or photos. It finds the vendor, invoice number, dates, line items, tax and totals, checks the math on every document, and exports to Excel.</p>
+    <p class="lede">Drop PDFs or photos. It finds the vendor, invoice number, dates, line items, tax and totals, checks the math on every document, and exports to Excel. For Pakistani sales tax invoices it also reads NTN, STRN and the FBR invoice number, and builds a sales tax register.</p>
   </section>
 
   <section class="drop" id="drop" tabindex="0" role="button" aria-label="Add invoice or receipt files">
@@ -47,7 +47,7 @@
       <p class="drop-sub">PDF, PNG or JPG · many files at once · scanned pages and phone photos go through OCR</p>
       <div class="drop-actions">
         <button class="btn primary" id="choose" type="button">Choose files</button>
-        <button class="btn" id="samples" type="button">Try 9 sample documents</button>
+        <button class="btn" id="samples" type="button">Try 12 sample documents</button>
       </div>
     </div>
   </section>
@@ -84,17 +84,18 @@
     <h2>How it works</h2>
     <div class="steps">
       <article class="step"><span class="num">1</span><h3>Read</h3><p>Text PDFs are read directly with their exact positions. Scanned pages and phone photos go through OCR, with tilt correction.</p></article>
-      <article class="step"><span class="num">2</span><h3>Understand</h3><p>It rebuilds lines and table columns, then finds labels in many forms: Invoice No., Rechnung Nr., VAT, GST, MwSt., Balance Due. It reads US and European number formats and dates written many ways.</p></article>
-      <article class="step"><span class="num">3</span><h3>Check</h3><p>Line items must add up to the subtotal, subtotal plus tax must equal the total, and qty × price must equal each amount. When OCR misreads a number, the math and the tax rate fix it, and the fix is shown.</p></article>
+      <article class="step"><span class="num">2</span><h3>Understand</h3><p>It rebuilds lines and table columns, then finds labels in many forms: Invoice No., Rechnung Nr., VAT, GST, MwSt., Balance Due, Sales Tax @ 18%, Value Excl. Sales Tax, NTN, STRN. It reads US, European and Pakistani number formats (Rs. 1,250.00 and 1,250/-) and dates written many ways. It tells the supplier's NTN and STRN from the buyer's.</p></article>
+      <article class="step"><span class="num">3</span><h3>Check</h3><p>Line items must add up to the subtotal, subtotal plus tax must equal the total, qty × price must equal each amount, and the tax must match the printed rate. When OCR misreads a number, the math and the tax rate fix it, and the fix is shown.</p></article>
     </div>
   </section>
 
   <section class="tested" id="tested">
-    <h2>Tested on 42 documents</h2>
+    <h2>Tested on 63 documents</h2>
     <div class="scores">
       <div class="score"><b>280 / 280</b><span>fields right on 32 text PDFs<br>(24 invoices, 8 receipts)</span></div>
       <div class="score"><b>86 / 86</b><span>fields right on 10 phone-style scans<br>(tilted, noisy, JPEG)</span></div>
-      <div class="score"><b>6</b><span>currencies: USD, GBP, EUR, PKR, CAD, AED<br>3 invoice layouts and a till receipt</span></div>
+      <div class="score"><b>224 / 224</b><span>fields right on 16 Pakistani sales tax PDFs<br>(NTN, STRN, FBR number, 18% sales tax)</span></div>
+      <div class="score"><b>69 / 70</b><span>fields right on 5 Pakistani phone-style scans<br>(one invoice number misread by OCR)</span></div>
     </div>
     <p class="fine">The test documents are made-up businesses created for this demo, so you can check every answer in the <a href="https://github.com/Ashhar-Hussain/invoice-extractor/tree/main/samples" target="_blank" rel="noopener">answer key</a>. Real invoices vary more. That is why every field stays editable and every document gets a math check before export. Tests run on every change in <a href="https://github.com/Ashhar-Hussain/invoice-extractor/actions" target="_blank" rel="noopener">GitHub Actions</a>.</p>
   </section>

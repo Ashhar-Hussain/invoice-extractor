@@ -1,0 +1,25 @@
+{
+ "input": "Pakistani documents, phone-style scans (OCR)",
+ "n_docs": 5,
+ "seconds_per_page": 2.7,
+ "per_field": {
+  "vendor": "5/5",
+  "invoice_number": "4/5",
+  "invoice_date": "5/5",
+  "due_date": "0/0",
+  "currency": "5/5",
+  "subtotal": "5/5",
+  "tax": "5/5",
+  "total": "5/5",
+  "items": "5/5",
+  "tax_rate": "5/5",
+  "seller_ntn": "5/5",
+  "seller_strn": "5/5",
+  "buyer_ntn": "5/5",
+  "buyer_strn": "5/5",
+  "fbr_invoice_number": "5/5"
+ },
+ "correct": 69,
+ "total": 70,
+ "accuracy": 0.9857
+}

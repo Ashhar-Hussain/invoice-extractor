@@ -1,0 +1,710 @@
+[
+ {
+  "file": "pk_invoice_01.pdf",
+  "kind": "invoice",
+  "layout": "A",
+  "vendor": "Banjosa Electric Supplies (Pvt) Ltd",
+  "invoice_number": "ST-6741",
+  "invoice_date": "2026-05-01",
+  "due_date": null,
+  "currency": "PKR",
+  "subtotal": 591505,
+  "tax": 106470.9,
+  "total": 697975.9,
+  "tax_rate": 18,
+  "seller_ntn": "4041119-1",
+  "seller_strn": "7533772747434",
+  "buyer_ntn": "2979711-5",
+  "buyer_strn": "8232335983734",
+  "fbr_invoice_number": "4041119DI8141358534988",
+  "items": [
+   {
+    "description": "Circuit breaker 32A",
+    "qty": 15,
+    "unit_price": 1275,
+    "amount": 19125
+   },
+   {
+    "description": "Packing tape 2 inch",
+    "qty": 48,
+    "unit_price": 185,
+    "amount": 8880
+   },
+   {
+    "description": "Lubricant oil 4 L",
+    "qty": 10,
+    "unit_price": 5350,
+    "amount": 53500
+   },
+   {
+    "description": "Cotton yarn 30/1, bag",
+    "qty": 12,
+    "unit_price": 42500,
+    "amount": 510000
+   }
+  ]
+ },
+ {
+  "file": "pk_invoice_02.pdf",
+  "kind": "invoice",
+  "layout": "B",
+  "vendor": "Tolipir Office Supplies",
+  "invoice_number": "INV/26/8119",
+  "invoice_date": "2026-03-16",
+  "due_date": null,
+  "currency": "PKR",
+  "subtotal": 72750.0,
+  "tax": 13095,
+  "total": 85845.0,
+  "tax_rate": 18,
+  "seller_ntn": "5522719-9",
+  "seller_strn": "4814798272336",
+  "buyer_ntn": "3203994-6",
+  "buyer_strn": "8791394858717",
+  "fbr_invoice_number": "5522719DI5389795201906",
+  "items": [
+   {
+    "description": "Lubricant oil 4 L",
+    "qty": 10,
+    "unit_price": 5350,
+    "amount": 53500
+   },
+   {
+    "description": "PP woven bags 50 kg",
+    "qty": 500,
+    "unit_price": 38.5,
+    "amount": 19250.0
+   }
+  ]
+ },
+ {
+  "file": "pk_invoice_03.pdf",
+  "kind": "invoice",
+  "layout": "C",
+  "vendor": "Saroba Textile Mills (Pvt) Ltd",
+  "invoice_number": "SI-0193",
+  "invoice_date": "2026-03-20",
+  "due_date": null,
+  "currency": "PKR",
+  "subtotal": 587180,
+  "tax": 105692.4,
+  "total": 692872.4,
+  "tax_rate": 18,
+  "seller_ntn": "4420307-6",
+  "seller_strn": "9880217662662",
+  "buyer_ntn": "5544662-6",
+  "buyer_strn": "5255942680962",
+  "fbr_invoice_number": "4420307DI1150758536710",
+  "items": [
+   {
+    "description": "Steel bar 12 mm, ton",
+    "qty": 2,
+    "unit_price": 248000,
+    "amount": 496000
+   },
+   {
+    "description": "Packing tape 2 inch",
+    "qty": 48,
+    "unit_price": 185,
+    "amount": 8880
+   },
+   {
+    "description": "Corrugated cartons, 5 ply",
+    "qty": 300,
+    "unit_price": 96,
+    "amount": 28800
+   },
+   {
+    "description": "Lubricant oil 4 L",
+    "qty": 10,
+    "unit_price": 5350,
+    "amount": 53500
+   }
+  ]
+ },
+ {
+  "file": "pk_invoice_04.pdf",
+  "kind": "invoice",
+  "layout": "A",
+  "vendor": "Nilgun Packaging Industries",
+  "invoice_number": "INV/26/9476",
+  "invoice_date": "2026-05-03",
+  "due_date": null,
+  "currency": "PKR",
+  "subtotal": 584625,
+  "tax": 105232.5,
+  "total": 689857.5,
+  "tax_rate": 18,
+  "seller_ntn": "8918585-6",
+  "seller_strn": "2322547015828",
+  "buyer_ntn": "3533993-3",
+  "buyer_strn": null,
+  "fbr_invoice_number": "8918585DI5057869894000",
+  "items": [
+   {
+    "description": "Cotton yarn 30/1, bag",
+    "qty": 12,
+    "unit_price": 42500,
+    "amount": 510000
+   },
+   {
+    "description": "Copper wire 7/29, coil",
+    "qty": 3,
+    "unit_price": 18500,
+    "amount": 55500
+   },
+   {
+    "description": "Circuit breaker 32A",
+    "qty": 15,
+    "unit_price": 1275,
+    "amount": 19125
+   }
+  ]
+ },
+ {
+  "file": "pk_invoice_05.pdf",
+  "kind": "invoice",
+  "layout": "B",
+  "vendor": "Pir Chinasi Traders",
+  "invoice_number": "ST-4362",
+  "invoice_date": "2026-02-25",
+  "due_date": null,
+  "currency": "PKR",
+  "subtotal": 93180,
+  "tax": 16772,
+  "total": 109952,
+  "tax_rate": 18,
+  "seller_ntn": "7272707-1",
+  "seller_strn": "5519452668680",
+  "buyer_ntn": "5583667-6",
+  "buyer_strn": "0946413425271",
+  "fbr_invoice_number": "7272707DI2548647947596",
+  "items": [
+   {
+    "description": "Packing tape 2 inch",
+    "qty": 48,
+    "unit_price": 185,
+    "amount": 8880
+   },
+   {
+    "description": "Copper wire 7/29, coil",
+    "qty": 3,
+    "unit_price": 18500,
+    "amount": 55500
+   },
+   {
+    "description": "Corrugated cartons, 5 ply",
+    "qty": 300,
+    "unit_price": 96,
+    "amount": 28800
+   }
+  ]
+ },
+ {
+  "file": "pk_invoice_06.pdf",
+  "kind": "invoice",
+  "layout": "C",
+  "vendor": "Margalla Bright Steel & Wire Co.",
+  "invoice_number": "INV/26/7413",
+  "invoice_date": "2026-01-05",
+  "due_date": null,
+  "currency": "PKR",
+  "subtotal": 1094440,
+  "tax": 196999.2,
+  "total": 1291439.2,
+  "tax_rate": 18,
+  "seller_ntn": "6291197-2",
+  "seller_strn": "1358788664708",
+  "buyer_ntn": "4194322-3",
+  "buyer_strn": "0165190433825",
+  "fbr_invoice_number": "6291197DI1301831022272",
+  "items": [
+   {
+    "description": "Ballpoint pens, box of 50",
+    "qty": 6,
+    "unit_price": 990,
+    "amount": 5940
+   },
+   {
+    "description": "Lubricant oil 4 L",
+    "qty": 10,
+    "unit_price": 5350,
+    "amount": 53500
+   },
+   {
+    "description": "A4 paper 80 gsm, ream",
+    "qty": 20,
+    "unit_price": 1450,
+    "amount": 29000
+   },
+   {
+    "description": "Cotton yarn 30/1, bag",
+    "qty": 12,
+    "unit_price": 42500,
+    "amount": 510000
+   },
+   {
+    "description": "Steel bar 12 mm, ton",
+    "qty": 2,
+    "unit_price": 248000,
+    "amount": 496000
+   }
+  ]
+ },
+ {
+  "file": "pk_invoice_07.pdf",
+  "kind": "invoice",
+  "layout": "A",
+  "vendor": "Banjosa Electric Supplies (Pvt) Ltd",
+  "invoice_number": "INV/26/0579",
+  "invoice_date": "2026-09-28",
+  "due_date": null,
+  "currency": "PKR",
+  "subtotal": 179340,
+  "tax": 32281.2,
+  "total": 211621.2,
+  "tax_rate": 18,
+  "seller_ntn": "3295685-7",
+  "seller_strn": "9394708958097",
+  "buyer_ntn": "5904645-4",
+  "buyer_strn": "9038930243361",
+  "fbr_invoice_number": "3295685DI5383552613863",
+  "items": [
+   {
+    "description": "Copper wire 7/29, coil",
+    "qty": 3,
+    "unit_price": 18500,
+    "amount": 55500
+   },
+   {
+    "description": "Corrugated cartons, 5 ply",
+    "qty": 300,
+    "unit_price": 96,
+    "amount": 28800
+   },
+   {
+    "description": "Ballpoint pens, box of 50",
+    "qty": 6,
+    "unit_price": 990,
+    "amount": 5940
+   },
+   {
+    "description": "Printer toner cartridge",
+    "qty": 4,
+    "unit_price": 8900,
+    "amount": 35600
+   },
+   {
+    "description": "Lubricant oil 4 L",
+    "qty": 10,
+    "unit_price": 5350,
+    "amount": 53500
+   }
+  ]
+ },
+ {
+  "file": "pk_invoice_08.pdf",
+  "kind": "invoice",
+  "layout": "B",
+  "vendor": "Tolipir Office Supplies",
+  "invoice_number": "STI-2026-7162",
+  "invoice_date": "2026-06-11",
+  "due_date": null,
+  "currency": "PKR",
+  "subtotal": 545600,
+  "tax": 98208,
+  "total": 643808,
+  "tax_rate": 18,
+  "seller_ntn": "8457112-5",
+  "seller_strn": "4642365884530",
+  "buyer_ntn": "2061249-9",
+  "buyer_strn": "2611745371152",
+  "fbr_invoice_number": "8457112DI4510492793398",
+  "items": [
+   {
+    "description": "Cotton yarn 30/1, bag",
+    "qty": 12,
+    "unit_price": 42500,
+    "amount": 510000
+   },
+   {
+    "description": "Printer toner cartridge",
+    "qty": 4,
+    "unit_price": 8900,
+    "amount": 35600
+   }
+  ]
+ },
+ {
+  "file": "pk_invoice_09.pdf",
+  "kind": "invoice",
+  "layout": "C",
+  "vendor": "Saroba Textile Mills (Pvt) Ltd",
+  "invoice_number": "ST-9677",
+  "invoice_date": "2026-05-23",
+  "due_date": null,
+  "currency": "PKR",
+  "subtotal": 593650.0,
+  "tax": 106857.0,
+  "total": 700507.0,
+  "tax_rate": 18,
+  "seller_ntn": "4963033-2",
+  "seller_strn": "9253090285203",
+  "buyer_ntn": "3707786-5",
+  "buyer_strn": null,
+  "fbr_invoice_number": "4963033DI6843657792911",
+  "items": [
+   {
+    "description": "Cotton yarn 30/1, bag",
+    "qty": 12,
+    "unit_price": 42500,
+    "amount": 510000
+   },
+   {
+    "description": "PP woven bags 50 kg",
+    "qty": 500,
+    "unit_price": 38.5,
+    "amount": 19250.0
+   },
+   {
+    "description": "Printer toner cartridge",
+    "qty": 4,
+    "unit_price": 8900,
+    "amount": 35600
+   },
+   {
+    "description": "Corrugated cartons, 5 ply",
+    "qty": 300,
+    "unit_price": 96,
+    "amount": 28800
+   }
+  ]
+ },
+ {
+  "file": "pk_invoice_10.pdf",
+  "kind": "invoice",
+  "layout": "A",
+  "vendor": "Nilgun Packaging Industries",
+  "invoice_number": "SI-0837",
+  "invoice_date": "2026-11-08",
+  "due_date": null,
+  "currency": "PKR",
+  "subtotal": 504880,
+  "tax": 90878.4,
+  "total": 595758.4,
+  "tax_rate": 18,
+  "seller_ntn": "7173460-6",
+  "seller_strn": "6581472375374",
+  "buyer_ntn": "4203561-7",
+  "buyer_strn": "2446547434906",
+  "fbr_invoice_number": "7173460DI7273534779987",
+  "items": [
+   {
+    "description": "Steel bar 12 mm, ton",
+    "qty": 2,
+    "unit_price": 248000,
+    "amount": 496000
+   },
+   {
+    "description": "Packing tape 2 inch",
+    "qty": 48,
+    "unit_price": 185,
+    "amount": 8880
+   }
+  ]
+ },
+ {
+  "file": "pk_invoice_11.pdf",
+  "kind": "invoice",
+  "layout": "B",
+  "vendor": "Pir Chinasi Traders",
+  "invoice_number": "INV/26/4713",
+  "invoice_date": "2026-12-19",
+  "due_date": null,
+  "currency": "PKR",
+  "subtotal": 553140,
+  "tax": 99565,
+  "total": 652705,
+  "tax_rate": 18,
+  "seller_ntn": "2160782-6",
+  "seller_strn": "9575836486938",
+  "buyer_ntn": "2315872-3",
+  "buyer_strn": "1986546558595",
+  "fbr_invoice_number": "2160782DI1632099595604",
+  "items": [
+   {
+    "description": "LED tube light 18W",
+    "qty": 24,
+    "unit_price": 650,
+    "amount": 15600
+   },
+   {
+    "description": "Printer toner cartridge",
+    "qty": 4,
+    "unit_price": 8900,
+    "amount": 35600
+   },
+   {
+    "description": "Steel bar 12 mm, ton",
+    "qty": 2,
+    "unit_price": 248000,
+    "amount": 496000
+   },
+   {
+    "description": "Ballpoint pens, box of 50",
+    "qty": 6,
+    "unit_price": 990,
+    "amount": 5940
+   }
+  ]
+ },
+ {
+  "file": "pk_invoice_12.pdf",
+  "kind": "invoice",
+  "layout": "C",
+  "vendor": "Margalla Bright Steel & Wire Co.",
+  "invoice_number": "STI-2026-0201",
+  "invoice_date": "2026-03-06",
+  "due_date": null,
+  "currency": "PKR",
+  "subtotal": 192725,
+  "tax": 34690.5,
+  "total": 227415.5,
+  "tax_rate": 18,
+  "seller_ntn": "6496763-8",
+  "seller_strn": "7174521434366",
+  "buyer_ntn": "4461795-1",
+  "buyer_strn": "1655593019899",
+  "fbr_invoice_number": "6496763DI3330233852498",
+  "items": [
+   {
+    "description": "Lubricant oil 4 L",
+    "qty": 10,
+    "unit_price": 5350,
+    "amount": 53500
+   },
+   {
+    "description": "Copper wire 7/29, coil",
+    "qty": 3,
+    "unit_price": 18500,
+    "amount": 55500
+   },
+   {
+    "description": "Circuit breaker 32A",
+    "qty": 15,
+    "unit_price": 1275,
+    "amount": 19125
+   },
+   {
+    "description": "A4 paper 80 gsm, ream",
+    "qty": 20,
+    "unit_price": 1450,
+    "amount": 29000
+   },
+   {
+    "description": "Printer toner cartridge",
+    "qty": 4,
+    "unit_price": 8900,
+    "amount": 35600
+   }
+  ]
+ },
+ {
+  "file": "pk_receipt_01.pdf",
+  "kind": "receipt",
+  "layout": "R",
+  "vendor": "Margalla Mart",
+  "invoice_number": "810844",
+  "invoice_date": "2026-11-20",
+  "due_date": null,
+  "currency": "PKR",
+  "subtotal": 4275,
+  "tax": 769.5,
+  "total": 5044.5,
+  "tax_rate": 18,
+  "seller_ntn": "7860803-6",
+  "seller_strn": "3529660863757",
+  "buyer_ntn": null,
+  "buyer_strn": null,
+  "fbr_invoice_number": "7860803DI2065823484023",
+  "items": [
+   {
+    "description": "Cooking oil 1 L",
+    "qty": 2,
+    "unit_price": 595,
+    "amount": 1190
+   },
+   {
+    "description": "Washing powder 1 kg",
+    "qty": 2,
+    "unit_price": 480,
+    "amount": 960
+   },
+   {
+    "description": "Dish soap 500 ml",
+    "qty": 1,
+    "unit_price": 315,
+    "amount": 315
+   },
+   {
+    "description": "Toothpaste 150 g",
+    "qty": 2,
+    "unit_price": 345,
+    "amount": 690
+   },
+   {
+    "description": "Tea 450 g",
+    "qty": 1,
+    "unit_price": 1120,
+    "amount": 1120
+   }
+  ]
+ },
+ {
+  "file": "pk_receipt_02.pdf",
+  "kind": "receipt",
+  "layout": "R",
+  "vendor": "Kotli Super Store",
+  "invoice_number": "801228",
+  "invoice_date": "2026-03-11",
+  "due_date": null,
+  "currency": "PKR",
+  "subtotal": 5289,
+  "tax": 952.02,
+  "total": 6241.02,
+  "tax_rate": 18,
+  "seller_ntn": "5544159-9",
+  "seller_strn": "2510001454478",
+  "buyer_ntn": null,
+  "buyer_strn": null,
+  "fbr_invoice_number": "5544159DI5613346405273",
+  "items": [
+   {
+    "description": "Shampoo 400 ml",
+    "qty": 1,
+    "unit_price": 899,
+    "amount": 899
+   },
+   {
+    "description": "Toothpaste 150 g",
+    "qty": 2,
+    "unit_price": 345,
+    "amount": 690
+   },
+   {
+    "description": "Cooking oil 1 L",
+    "qty": 2,
+    "unit_price": 595,
+    "amount": 1190
+   },
+   {
+    "description": "Biscuits family pack",
+    "qty": 3,
+    "unit_price": 220,
+    "amount": 660
+   },
+   {
+    "description": "Basmati rice 5 kg",
+    "qty": 1,
+    "unit_price": 1850,
+    "amount": 1850
+   }
+  ]
+ },
+ {
+  "file": "pk_receipt_03.pdf",
+  "kind": "receipt",
+  "layout": "R",
+  "vendor": "Hari Pur Cash & Carry",
+  "invoice_number": "542019",
+  "invoice_date": "2026-11-04",
+  "due_date": null,
+  "currency": "PKR",
+  "subtotal": 3660,
+  "tax": 658.8,
+  "total": 4318.8,
+  "tax_rate": 18,
+  "seller_ntn": "9785513-5",
+  "seller_strn": "3800897165186",
+  "buyer_ntn": null,
+  "buyer_strn": null,
+  "fbr_invoice_number": "9785513DI4707846570652",
+  "items": [
+   {
+    "description": "Tea 450 g",
+    "qty": 1,
+    "unit_price": 1120,
+    "amount": 1120
+   },
+   {
+    "description": "Toothpaste 150 g",
+    "qty": 2,
+    "unit_price": 345,
+    "amount": 690
+   },
+   {
+    "description": "Biscuits family pack",
+    "qty": 3,
+    "unit_price": 220,
+    "amount": 660
+   },
+   {
+    "description": "Cooking oil 1 L",
+    "qty": 2,
+    "unit_price": 595,
+    "amount": 1190
+   }
+  ]
+ },
+ {
+  "file": "pk_receipt_04.pdf",
+  "kind": "receipt",
+  "layout": "R",
+  "vendor": "Mirpur Family Mart",
+  "invoice_number": "733413",
+  "invoice_date": "2026-03-20",
+  "due_date": null,
+  "currency": "PKR",
+  "subtotal": 4874,
+  "tax": 877.32,
+  "total": 5751.32,
+  "tax_rate": 18,
+  "seller_ntn": "3941611-3",
+  "seller_strn": "2779830285548",
+  "buyer_ntn": null,
+  "buyer_strn": null,
+  "fbr_invoice_number": "3941611DI6835353087592",
+  "items": [
+   {
+    "description": "Dish soap 500 ml",
+    "qty": 1,
+    "unit_price": 315,
+    "amount": 315
+   },
+   {
+    "description": "Shampoo 400 ml",
+    "qty": 1,
+    "unit_price": 899,
+    "amount": 899
+   },
+   {
+    "description": "Basmati rice 5 kg",
+    "qty": 1,
+    "unit_price": 1850,
+    "amount": 1850
+   },
+   {
+    "description": "Tea 450 g",
+    "qty": 1,
+    "unit_price": 1120,
+    "amount": 1120
+   },
+   {
+    "description": "Toothpaste 150 g",
+    "qty": 2,
+    "unit_price": 345,
+    "amount": 690
+   }
+  ]
+ }
+]
