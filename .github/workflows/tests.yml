@@ -53,7 +53,7 @@ jobs:
         run: |
           node bin/invoice-extract.mjs samples/pk --mongodb mongodb://localhost:27017/ci_books 2> save1.txt
           node bin/invoice-extract.mjs samples/pk --mongodb mongodb://localhost:27017/ci_books 2> save2.txt
-          tail -1 save1.txt save2.txt
+          tail -n 1 save1.txt save2.txt
           grep -q "16 new, 0 changed, 0 unchanged" save1.txt
           grep -q "0 new, 0 changed, 16 unchanged" save2.txt
           node bin/invoice-extract.mjs --mongodb mongodb://localhost:27017/ci_books --register > register.json
