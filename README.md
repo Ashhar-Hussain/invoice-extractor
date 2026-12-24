@@ -10,7 +10,7 @@ For **Pakistani sales tax invoices** it also reads the supplier's and buyer's NT
 
 **Live demo: [invoice-receipt-extractor.netlify.app](https://invoice-receipt-extractor.netlify.app)**. Click "Try 12 sample documents", or drop your own files. Everything runs in your browser and files never leave your device.
 
-![Invoice and receipt extractor](assets/cover.png)
+![Three PDFs dropped in: every total checked, then a Pakistani sales tax invoice opened with its NTN, STRN, FBR number and line items](assets/demo.gif)
 
 ## What it extracts
 
