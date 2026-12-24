@@ -97,6 +97,21 @@ node bin/invoice-extract.mjs bill.pdf                           # JSON to stdout
 
 Scanned PDFs are OCR'd if `pdftoppm` (poppler) is installed.
 
+### Save to MongoDB
+
+```bash
+node bin/invoice-extract.mjs inbox/ --mongodb mongodb://localhost:27017/books        # save or update every invoice
+node bin/invoice-extract.mjs --mongodb mongodb://localhost:27017/books --register \
+     --from 2026-05-01 --to 2026-05-31                                               # monthly sales tax register as JSON
+```
+
+- **One document per invoice** in the `invoices` collection, with its line items embedded, dates stored as dates and the math check result. Pakistani invoices also get a `pakistan` block (supplier and buyer NTN and STRN, FBR invoice number).
+- **No duplicates.** The document key is the supplier (NTN when there is one) plus the invoice number, so running the same folder again, or adding a photo of an invoice that is already saved, updates the stored invoice instead of adding a second one. If one run has the same invoice twice, the text PDF is kept over the photo. A partial unique index refuses two different invoices with the same FBR invoice number, and the tool lists those instead of saving them.
+- **The register is computed in MongoDB.** An aggregation pipeline groups the Pakistani invoices by month and supplier NTN and sums the value excluding tax, the sales tax and the value including tax, with a count of invoices that failed the math check. Indexes cover supplier and date queries.
+- The database name comes from the URL (`invoice_extractor` if it has none). [`src/mongo.js`](src/mongo.js) can also be used on its own: `saveAll(db, docs)`, `monthlyRegister(db, { from, to })` and `registerPipeline()`.
+
+The MongoDB tests ([`tests/mongo.test.mjs`](tests/mongo.test.mjs)) save the 16 Pakistani samples, save them again, add a photo of one of them, compare the register from MongoDB with the one built in JavaScript and check the FBR number rule. In CI they run against a MongoDB 8 service; locally, `MONGODB_URL=mongodb://localhost:27017 npm run test:mongo`.
+
 ## Use it as a library
 
 ```js
@@ -115,6 +130,7 @@ index.html, styles.css, app.js   the web app (no build step)
 src/extract.js                   line building, field extraction, math check and repair
 src/tables.js                    export tables and check status
 src/xlsx.js                      dependency-free Excel and CSV writer
+src/mongo.js                     MongoDB save, indexes and sales tax register (command line only)
 bin/invoice-extract.mjs          command-line tool
 tests/                           unit tests, accuracy tests and their results
 samples/                         32 PDFs, 10 scans and the answer key; samples/pk: 16 Pakistani PDFs, 5 scans and their key

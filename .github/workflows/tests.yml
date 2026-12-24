@@ -27,3 +27,34 @@ jobs:
       - run: npm ci
       - run: node tests/evaluate_ocr.mjs --strict
       - run: node tests/evaluate_pk.mjs --ocr --strict
+  mongodb:
+    runs-on: ubuntu-latest
+    services:
+      mongo:
+        image: mongo:8.0
+        ports:
+          - 27017:27017
+        options: >-
+          --health-cmd "mongosh --quiet --eval 'db.runCommand({ ping: 1 }).ok'"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+    env:
+      MONGODB_URL: mongodb://localhost:27017
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run test:mongo
+      - name: Command line round trip
+        run: |
+          node bin/invoice-extract.mjs samples/pk --mongodb mongodb://localhost:27017/ci_books 2> save1.txt
+          node bin/invoice-extract.mjs samples/pk --mongodb mongodb://localhost:27017/ci_books 2> save2.txt
+          tail -1 save1.txt save2.txt
+          grep -q "16 new, 0 changed, 0 unchanged" save1.txt
+          grep -q "0 new, 0 changed, 16 unchanged" save2.txt
+          node bin/invoice-extract.mjs --mongodb mongodb://localhost:27017/ci_books --register > register.json
+          node -e "const r=require('./register.json'); if (!r.length || r.some(x => !x.month || x.sales_tax == null)) process.exit(1); console.log(r.length + ' register rows')"

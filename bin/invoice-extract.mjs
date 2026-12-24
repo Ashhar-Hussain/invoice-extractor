@@ -1,6 +1,9 @@
 #!/usr/bin/env node
 // Command line: node bin/invoice-extract.mjs <files or folders> [--out results.xlsx|.csv|.json]
+//                 [--mongodb mongodb://host/db] [--register [--from YYYY-MM-DD] [--to YYYY-MM-DD]]
 // Text PDFs are read directly. Images (and scanned PDFs, if pdftoppm is installed) go through OCR.
+// --mongodb saves one document per invoice (line items embedded); --register prints the monthly sales tax
+// register (Pakistani invoices) computed in MongoDB. With --register and no files, it only reports.
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -10,11 +13,13 @@ const require = createRequire(import.meta.url);
 const X = require('../src/extract.js'), XL = require('../src/xlsx.js'), T = require('../src/tables.js');
 
 const args = process.argv.slice(2);
-const outIdx = args.indexOf('--out');
-const out = outIdx >= 0 ? args[outIdx + 1] : null;
-const inputs = args.filter((a, i) => !a.startsWith('--') && i !== outIdx + 1);
-if (!inputs.length) {
-  console.log('Usage: invoice-extract <files or folders> [--out results.xlsx | results.csv | results.json]');
+const VALUE_FLAGS = ['--out', '--mongodb', '--from', '--to'];
+const valueOf = name => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : null; };
+const takesValue = new Set(VALUE_FLAGS.map(n => args.indexOf(n)).filter(i => i >= 0).map(i => i + 1));
+const out = valueOf('--out'), mongoUrl = valueOf('--mongodb'), wantRegister = args.includes('--register');
+const inputs = args.filter((a, i) => !a.startsWith('--') && !takesValue.has(i));
+if (!inputs.length && !(mongoUrl && wantRegister)) {
+  console.log('Usage: invoice-extract <files or folders> [--out results.xlsx | results.csv | results.json] [--mongodb URL] [--register]');
   process.exit(1);
 }
 const IMG = /\.(png|jpe?g|webp|bmp|tiff?)$/i;
@@ -61,8 +66,30 @@ for (const f of files) {
 }
 if (worker) await worker.terminate();
 const { invoices, items } = T.tables(docs);
-if (!out) console.log(JSON.stringify(docs, null, 2));
-else if (/\.xlsx$/i.test(out)) fs.writeFileSync(out, XL.build([{ name: 'Invoices', columns: T.invoiceColumns, rows: invoices }, { name: 'Line items', columns: T.itemColumns, rows: items }]));
-else if (/\.csv$/i.test(out)) { fs.writeFileSync(out, XL.csv(T.invoiceColumns, invoices)); fs.writeFileSync(out.replace(/\.csv$/i, '_items.csv'), XL.csv(T.itemColumns, items)); }
-else fs.writeFileSync(out, JSON.stringify(docs, null, 2));
-if (out) console.error(`saved ${out}`);
+if (out) {
+  if (/\.xlsx$/i.test(out)) fs.writeFileSync(out, XL.build([{ name: 'Invoices', columns: T.invoiceColumns, rows: invoices }, { name: 'Line items', columns: T.itemColumns, rows: items }]));
+  else if (/\.csv$/i.test(out)) { fs.writeFileSync(out, XL.csv(T.invoiceColumns, invoices)); fs.writeFileSync(out.replace(/\.csv$/i, '_items.csv'), XL.csv(T.itemColumns, items)); }
+  else fs.writeFileSync(out, JSON.stringify(docs, null, 2));
+  console.error(`saved ${out}`);
+} else if (!mongoUrl) console.log(JSON.stringify(docs, null, 2));
+
+if (mongoUrl) {
+  const { MongoClient } = require('mongodb');
+  const M = require('../src/mongo.js');
+  // database: the name in the URL (mongodb://host/name), else invoice_extractor
+  const named = /^mongodb(?:\+srv)?:\/\/[^/]+\/([^?/]+)/.exec(mongoUrl);
+  const client = new MongoClient(mongoUrl, { serverSelectionTimeoutMS: 8000 });
+  try {
+    await client.connect();
+    const db = client.db(named ? decodeURIComponent(named[1]) : 'invoice_extractor');
+    if (docs.length) {
+      const r = await M.saveAll(db, docs);
+      console.error(`MongoDB ${db.databaseName}.${M.COLLECTION}: ${r.inserted} new, ${r.changed} changed, ${r.unchanged} unchanged`
+        + (r.same_invoice_twice ? `, ${r.same_invoice_twice} given twice (kept the text PDF)` : ''));
+      for (const x of r.refused) console.error(`  not saved: ${x.key} (${x.reason})`);
+    }
+    if (wantRegister) console.log(JSON.stringify(await M.monthlyRegister(db, { from: valueOf('--from'), to: valueOf('--to') }), null, 2));
+  } finally {
+    await client.close();
+  }
+}

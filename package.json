@@ -5,20 +5,22 @@
   "main": "src/extract.js",
   "bin": { "invoice-extract": "bin/invoice-extract.mjs" },
   "scripts": {
-    "test": "node --test tests/unit.test.mjs tests/pk.test.mjs && node tests/evaluate.mjs --strict && node tests/evaluate_pk.mjs --strict",
+    "test": "node --test tests/unit.test.mjs tests/pk.test.mjs tests/mongo.test.mjs && node tests/evaluate.mjs --strict && node tests/evaluate_pk.mjs --strict",
+    "test:mongo": "node --test tests/mongo.test.mjs",
     "eval": "node tests/evaluate.mjs --fails",
     "eval:ocr": "node tests/evaluate_ocr.mjs --fails",
     "eval:pk": "node tests/evaluate_pk.mjs --ocr --fails",
     "samples": "python3 tools/make_samples.py && python3 tools/make_scans.py && python3 tools/make_samples_pk.py && python3 tools/make_scans_pk.py",
     "start": "python3 -m http.server 8080"
   },
-  "keywords": ["invoice", "receipt", "ocr", "pdf", "data-extraction", "excel", "accounts-payable", "tesseract", "pdfjs", "pakistan", "fbr", "sales-tax", "ntn", "strn"],
+  "keywords": ["invoice", "receipt", "ocr", "pdf", "data-extraction", "excel", "mongodb", "accounts-payable", "tesseract", "pdfjs", "pakistan", "fbr", "sales-tax", "ntn", "strn"],
   "author": "Ashhar Hussain",
   "license": "MIT",
   "repository": { "type": "git", "url": "https://github.com/Ashhar-Hussain/invoice-extractor.git" },
   "homepage": "https://invoice-receipt-extractor.netlify.app",
-  "engines": { "node": ">=20" },
+  "engines": { "node": ">=20.19" },
   "dependencies": {
+    "mongodb": "7.10.1",
     "pdfjs-dist": "4.10.38",
     "tesseract.js": "5.1.1"
   }
