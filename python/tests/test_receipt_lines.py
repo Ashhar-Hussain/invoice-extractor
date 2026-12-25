@@ -177,3 +177,97 @@ def test_total_named_with_its_tax_and_rounding():
     r = extract(page(lines))
     assert (r.subtotal, r.tax, r.total) == (D("8.49"), D("0.51"), D("9.00"))
     assert r.review == []
+
+
+# US truck repair paperwork: repair orders, tire invoices and parts counter invoices
+REPAIR_ORDER = [
+    [(40, "LONE"), (100, "STAR"), (160, "TRUCK"), (230, "REPAIR"), (300, "LLC")],
+    [(40, "4200"), (90, "I-35"), (140, "SOUTH,"), (210, "DALLAS"), (280, "TX"), (310, "75241")],
+    [(40, "PHONE"), (100, "(214)"), (160, "555-0182")],
+    [(40, "REPAIR"), (110, "ORDER"), (400, "INVOICE"), (480, "#:"), (510, "0458821")],
+    [(400, "DATE:"), (460, "12/18/2026")],
+    [(40, "CUSTOMER:"), (140, "ACME"), (190, "FREIGHT"), (270, "LLC"), (400, "UNIT"), (450, "#:"), (480, "1043")],
+    [(40, "COMPLAINT:"), (150, "LEFT"), (200, "REAR"), (250, "BRAKE"), (310, "CHAMBER"), (390, "LEAKING")],
+    [(40, "QTY"), (90, "DESCRIPTION"), (420, "PRICE"), right(640, "AMOUNT")],
+    [(40, "2.5"), (90, "LABOR"), (150, "-"), (170, "REPLACE"), (250, "BRAKE"), (310, "CHAMBER"), (420, "145.00"), right(640, "362.50")],
+    [(40, "2"), (90, "BRAKE"), (150, "CHAMBER"), (230, "3030"), (420, "89.95"), right(640, "179.90")],
+    [(90, "PN:"), (130, "TSE3030L")],
+    [(40, "1"), (90, "SLACK"), (150, "ADJUSTER"), (420, "64.50"), right(640, "64.50")],
+    [(40, "1"), (90, "SHOP"), (140, "SUPPLIES"), right(640, "28.40")],
+    [(40, "1"), (90, "ENVIRONMENTAL"), (230, "FEE"), right(640, "5.00")],
+    [(400, "PARTS"), right(640, "244.40")],
+    [(400, "LABOR"), right(640, "362.50")],
+    [(400, "MISC"), right(640, "33.40")],
+    [(400, "SUBTOTAL"), right(640, "640.30")],
+    [(400, "SALES"), (460, "TAX"), (500, "8.25%"), right(640, "20.16")],
+    [(400, "TOTAL"), (460, "DUE"), right(640, "660.46")],
+]
+
+
+def test_repair_order_with_group_totals_and_a_part_number_row():
+    from receipt_lines import read_header
+    words = page(REPAIR_ORDER)
+    r = extract(words)
+    assert [c.amount for c in r.charges] == [D("362.50"), D("179.90"), D("64.50"), D("28.40"), D("5.00")]
+    assert r.charges[0].quantity == D("2.5") and r.charges[0].unit_price == D("145.00")
+    assert r.charges[1].code == "TSE3030L" and r.charges[1].name == "BRAKE CHAMBER 3030"
+    assert sorted(r.group_totals) == [D("33.40"), D("244.40"), D("362.50")]  # PARTS, LABOR, MISC
+    assert (r.subtotal, r.tax, r.total) == (D("640.30"), D("20.16"), D("660.46"))
+    assert r.review == []
+    h = read_header(words)
+    assert (h.shop_name, h.date, h.invoice_number) == ("LONE STAR TRUCK REPAIR LLC", "12/18/2026", "0458821")
+
+
+def test_tire_invoice_excise_tax_line_and_totals_per_group():
+    r = extract(page([
+        [(40, "SOUTHERN"), (130, "TIRE"), (180, "MART")],
+        [(40, "QTY"), (90, "DESCRIPTION"), (450, "PRICE"), right(640, "EXT")],
+        [(40, "4"), (90, "BRIDGESTONE"), (210, "M726"), (260, "11R22.5"), (450, "389.00"), right(640, "1,556.00")],
+        [(40, "4"), (90, "FEDERAL"), (170, "EXCISE"), (240, "TAX"), (450, "18.42"), right(640, "73.68")],
+        [(40, "4"), (90, "MOUNT"), (150, "&"), (170, "BALANCE"), (450, "25.00"), right(640, "100.00")],
+        [(40, "4"), (90, "TIRE"), (140, "DISPOSAL"), (450, "3.50"), right(640, "14.00")],
+        [(400, "PARTS"), (460, "TOTAL"), right(640, "1,629.68")],
+        [(400, "LABOR"), (460, "TOTAL"), right(640, "114.00")],
+        [(400, "SALES"), (460, "TAX"), right(640, "128.37")],
+        [(400, "INVOICE"), (480, "TOTAL"), right(640, "1,872.05")],
+    ]))
+    # the excise tax per tire is a charge line: it has a quantity
+    assert [c.amount for c in r.charges] == [D("1556.00"), D("73.68"), D("100.00"), D("14.00")]
+    assert r.group_totals == [D("1629.68"), D("114.00")]
+    assert (r.subtotal, r.tax, r.total) == (None, D("128.37"), D("1872.05"))
+    assert r.review == []
+
+
+def test_parts_invoice_with_a_part_number_column_and_a_wrapped_description():
+    from receipt_lines import read_header
+    words = page([
+        [(40, "FLEETPRIDE"), (160, "#212")],
+        [(40, "INVOICE:"), (130, "88123004"), (400, "DATE:"), (460, "DEC"), (500, "21,"), (540, "2026")],
+        [(40, "PART"), (90, "NUMBER"), (180, "DESCRIPTION"), (380, "QTY"), (430, "UNIT"), right(640, "EXTENDED")],
+        [(40, "ABP-N82"), (180, "BRAKE"), (240, "SHOE"), (290, "KIT"), (380, "2"), (430, "112.40"), right(640, "224.80")],
+        [(180, "4707Q"), (240, "W/"), (270, "HARDWARE")],
+        [(40, "R955300"), (180, "BRAKE"), (240, "VALVE"), (380, "1"), (430, "58.99"), right(640, "58.99")],
+        [(40, "FREIGHT"), (180, "FREIGHT"), right(640, "12.50")],
+        [(380, "SUBTOTAL"), right(640, "296.29")],
+        [(380, "TAX"), right(640, "24.45")],
+        [(380, "TOTAL"), right(640, "320.74")],
+    ])
+    r = extract(words)
+    assert [(c.code, c.name, c.amount) for c in r.charges] == [
+        ("ABP-N82", "BRAKE SHOE KIT 4707Q W/ HARDWARE", D("224.80")),
+        ("R955300", "BRAKE VALVE", D("58.99")), (None, "FREIGHT FREIGHT", D("12.50"))]
+    assert r.charges[0].quantity == 2 and r.charges[0].unit_price == D("112.40")
+    assert r.review == []
+    h = read_header(words)
+    assert (h.shop_name, h.date, h.invoice_number) == ("FLEETPRIDE #212", "DEC 21, 2026", "88123004")
+
+
+def test_amount_at_the_totals_column_with_an_unknown_label():
+    r = extract(page([
+        [(20, "1"), (60, "NOODLE"), (130, "SOUP"), right(600, "36.00")],
+        [(400, "INC(+)"), right(600, "3.60")],
+        [(400, "TOTAL"), right(600, "39.60")],
+    ]))
+    assert [c.amount for c in r.charges] == [D("36.00")]
+    assert (r.other, r.total) == (D("3.60"), D("39.60"))
+    assert r.review == [] and r.notes

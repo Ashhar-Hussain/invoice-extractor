@@ -1,6 +1,6 @@
 # Charge lines from OCR words, without a language model
 
-`receipt_lines` reads a receipt or invoice from OCR words and their positions: the shop name, date and invoice number; each charge line's name, quantity, unit price, amount and item code; and the subtotal, tax, service charge, discounts and total. Every result is checked against the document's own arithmetic, and a document whose numbers do not agree is flagged for a person to review.
+`receipt_lines` reads a receipt or invoice from OCR words and their positions: the shop name, date and invoice number; each charge line's name, quantity, unit price, amount and item code; and the subtotal, tax, service charge, discounts, group totals (parts, labour) and total. Every result is checked against the document's own arithmetic, and a document whose numbers do not agree is flagged for a person to review.
 
 - **No language model, no AI API and no template per shop.** Plain Python 3.11+, standard library only, about 0.3 ms per CORD receipt on one CPU core.
 - **Works on top of any OCR** that gives words with boxes (four corners or a rectangle). Digital PDFs can feed their text layer directly.
@@ -30,8 +30,9 @@ print(receipt.review)  # empty when every check passes
    - a quantity and unit price printed above their line (`2X 385,000` over `MANUKA HONEY 770,000`);
    - a name that continues on the next row, and indented add-ons with or without a price (`WELL DONE`, `+ shop supplies 7.50`);
    - numbers that belong to a name (`REGAL MARIE 125 GR`) and units that belong to a quantity (`1.5 hrs`);
-   - discounts under a line, and group totals between lines (`FOOD 65.000`, `BEVERAGES 20.000`).
-5. **Arithmetic decides what layout cannot.** Quantity and unit price are chosen so that their product is the line amount. Lines that add up to the subtotal and are followed by lines that also add up to it are group totals. If no row is labelled total, an amount equal to subtotal + tax + service is the total.
+   - discounts under a line, and group totals between lines (`FOOD 65.000`, `BEVERAGES 20.000`);
+   - repair orders and parts invoices: a part-number column before the description (`ABP-N82  BRAKE SHOE KIT`), a part number on its own row (`PN: TSE3030L`), labour in hours times a rate, and per-unit fees such as federal excise tax on tires, which are charges because they have a quantity.
+5. **Arithmetic decides what layout cannot.** Quantity and unit price are chosen so that their product is the line amount. Lines that add up to the subtotal and are followed by lines that also add up to it are group totals. Totals block rows such as `PARTS 244.40`, `LABOR 362.50` or `PARTS TOTAL`, `LABOR TOTAL` are group totals when the lines split into runs that add up to them, in any order; an amount at the totals column with an unknown label is kept as `other` and counted in the total. If no row is labelled total, an amount equal to subtotal + tax + service is the total.
 6. **Header fields.** The shop name is the line near the top that looks most like a business name (company words such as SDN BHD, LTD, LLC, TRADING, AUTO or TIRE count for it; receipt titles, addresses, phone and registration numbers count against it), joined with its second line when the name wraps, without the registration number printed beside it. The date is the first valid date on a row labelled DATE, else the first on the page. The invoice number follows a label such as INVOICE NO, RECEIPT #, R/O or BILL NO.
 7. **Checks.** A document is flagged when the lines do not add up to the subtotal or total, when a quantity times unit price is not the line amount, when no total is found, or when a line has no name or no amount.
 

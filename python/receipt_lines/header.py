@@ -113,8 +113,22 @@ def _continues(a: str, b: str) -> bool:
     return False
 
 
+_MONEY = re.compile(r"[$€£]?\(?-?\d{1,3}(?:[,.]\d{3})*[.,]\d{2}\)?-?")
+_HEADINGS = {"QTY", "QUANTITY", "DESCRIPTION", "DESC", "ITEM", "PART", "PRICE", "UNIT", "AMOUNT", "AMT", "RATE",
+             "HRS", "HOURS", "EXT", "EXTENDED", "TOTAL"}
+
+
+def _items_start(rows: Sequence[Row]) -> int:
+    """Index of the first row of the item table: a column heading row or a row with a price."""
+    for i, r in enumerate(rows[1:], 1):
+        words = [w.text.upper().strip(":.") for w in r.words]
+        if len(set(words) & _HEADINGS) >= 2 or any(_MONEY.fullmatch(w.text.strip()) for w in r.words):
+            return i
+    return len(rows)
+
+
 def shop_name(rows: Sequence[Row], top: int = 12) -> Optional[str]:
-    cand = rows[:top]
+    cand = rows[:min(top, _items_start(rows))]  # the name is printed above the items
     if not cand:
         return None
     hs = [statistics.median(w.height for w in r.words) for r in cand]
@@ -183,10 +197,12 @@ def date(rows: Sequence[Row]) -> Optional[str]:
 
 
 def invoice_number(rows: Sequence[Row]) -> Optional[str]:
-    for i, r in enumerate(rows):
-        m = _INVOICE_NO.search(r.text)
-        if m and any(ch.isdigit() for ch in m.group(1)):
-            return m.group(1)
+    for r in rows:
+        pos = 0
+        while (m := _INVOICE_NO.search(r.text, pos)) is not None:
+            if any(ch.isdigit() for ch in m.group(1)):
+                return m.group(1)
+            pos = m.start(1)  # "REPAIR ORDER INVOICE #: 0458821": the word read as the number is a label
     return None
 
 

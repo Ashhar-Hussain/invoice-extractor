@@ -19,6 +19,7 @@ shares:
 """
 from __future__ import annotations
 
+import itertools
 import re
 import statistics
 from dataclasses import asdict, dataclass, field
@@ -168,6 +169,7 @@ class Receipt:
     tax: Optional[Decimal] = None
     service: Optional[Decimal] = None
     discount: Optional[Decimal] = None
+    other: Optional[Decimal] = None  # amounts below the lines whose label is not known (fees, "INC(+)"), part of the total
     total: Optional[Decimal] = None
     item_count: Optional[int] = None
     group_totals: List[Decimal] = field(default_factory=list)  # e.g. FOOD / BEVERAGES totals above the subtotal
@@ -383,6 +385,10 @@ def _read_lines(rows: Sequence[Row], tol_chars: float, tol_width: float) -> tupl
 
 
 _LEAD = ("-", "+", "*", ">", "#")
+# A part number in its own column before the description: letters and digits, no spaces ("ABP-N82", "R955300")
+_CODE_LIKE = re.compile(r"(?=[A-Z0-9\-./]*\d)(?=[A-Z0-9\-./]*[A-Z])[A-Z0-9][A-Z0-9\-./]{3,}")
+# A part number on its own row under its line: "PN: TSE3030L", "PART # 4707Q", "SKU 1234"
+_PART_NO = re.compile(r"^(?:P/?N|PART\s*(?:NO|NUMBER|#)?|SKU|ITEM\s*(?:NO|#))\s*[.:#]?\s*([A-Z0-9][A-Z0-9\-./]{2,})$", re.I)
 
 
 def _continue_name(charge: Charge, line: "_Line") -> None:
@@ -421,6 +427,7 @@ def extract(words: Sequence[Word], tol_chars: float = 3.0, tol_width: float = 0.
     pending_nums: Optional[tuple] = None  # (qty, unit price) printed above the line they belong to
     last_name_x0: Optional[float] = None
     group_start = 0  # first charge after the last group total
+    far_rows: List[tuple] = []  # (position among the charges, amount, label) of rows printed at the totals' column
 
     def summary(kind: str, amount: Optional[Decimal], line: _Line) -> None:
         nonlocal paid, in_items
@@ -509,6 +516,10 @@ def extract(words: Sequence[Word], tol_chars: float = 3.0, tol_width: float = 0.
                     prev.name = r.text  # the name printed just below its numbers
                     prev.rows.append(i)
                     last_name_x0 = r.x0
+                elif (prev is not None and pending_name is None and prev.code is None and prev.rows[-1] == i - 1
+                      and (m := _PART_NO.match(r.row.text.strip())) and any(ch.isdigit() for ch in m.group(1))):
+                    prev.code = m.group(1)
+                    prev.rows.append(i)
                 elif prev is not None and indented and pending_name is None:
                     prev.modifiers.append(r.text)  # e.g. "WELL DONE" under a steak
                     prev.rows.append(i)
@@ -537,7 +548,13 @@ def extract(words: Sequence[Word], tol_chars: float = 3.0, tol_width: float = 0.
                 pending_nums = (q, amount)
                 i += 1
                 continue
-        # a priced add-on under a line: indented, or starting with - or +
+        # a priced add-on under a line: indented, or starting with - or +. A label that starts
+        # closer to the amount column than to the names ("PARTS 244.40" in a totals block) is not one.
+        far = indented and r.amt is not None and r.x0 > last_name_x0 + 0.4 * (r.amt.word.x0 - last_name_x0)
+        if far and r.label and charges and pending_name is None and r.qty() is None:
+            far_rows.append((len(charges), amount, r.text, i))
+            i += 1
+            continue
         if r.label and charges and pending_name is None and (indented or (r.text.startswith(_LEAD) and r.x0 >= (last_name_x0 or 0) - char_w)):
             charges[-1].modifiers.append(r.text)
             charges[-1].modifier_amounts.append(amount)
@@ -559,6 +576,10 @@ def extract(words: Sequence[Word], tol_chars: float = 3.0, tol_width: float = 0.
             in_items = False
             i += 1
             continue
+        code_col = None
+        if (same_row and len(names) >= 2 and _CODE_LIKE.fullmatch(names[0].text)
+                and names[1].word.x0 - names[0].word.x1 >= 2 * char_w):
+            code_col, names = names[0].text, names[1:]  # a part-number column before the description
         qty, unit, code = _numbers_of_line(names, row_nums, same_row, char_w, amount)
         if q0 is not None and (qty is None or (unit is not None and q0 * unit == amount)):
             qty = q0
@@ -566,16 +587,21 @@ def extract(words: Sequence[Word], tol_chars: float = 3.0, tol_width: float = 0.
             qty = qty if qty is not None else pending_nums[0]
             unit = unit if unit is not None else pending_nums[1]
             pending_nums = None
-        code = code or code0
+        code = code or code0 or code_col
         charges.append(Charge(name=" ".join(t.text for t in names).strip(), amount=amount, quantity=qty,
                               unit_price=unit, code=code, rows=rows_used))
         if names:
-            last_name_x0 = min(r.x0, names[0].word.x0)
+            # with a part-number column, a description that wraps starts under the description
+            last_name_x0 = names[0].word.x0 if code_col else min(r.x0, names[0].word.x0)
         i += 1
 
+    if far_rows:
+        _far_rows(receipt, charges, far_rows)
     if totals:
         receipt.total = totals[-1]  # "TOTAL" then "GRAND TOTAL": the last one before payment
-        if receipt.subtotal is None and len(totals) > 1:
+        if len(totals) > 2 and _splits(charges, totals[:-1]):
+            receipt.group_totals.extend(totals[:-1])  # "PARTS TOTAL", "LABOR TOTAL", then "INVOICE TOTAL"
+        elif receipt.subtotal is None and len(totals) > 1:
             receipt.subtotal = totals[0]
         if rounding:
             rounded = receipt.total + sum(rounding, Decimal(0))
@@ -592,6 +618,52 @@ def _sum(cs: Sequence[Charge]) -> Decimal:
     return sum((c.line_total for c in cs), Decimal(0))
 
 
+def _far_rows(receipt: Receipt, charges: List[Charge], far_rows: Sequence[tuple]) -> None:
+    """Rows with an amount whose label is printed out at the totals' column, not under the names.
+
+    Below the last line they are group totals ("PARTS 244.40", "LABOR 362.50") when the
+    lines split into runs that add up to them, else other charges such as fees; between
+    lines, a row equal to the lines since the last such row is a group total. Any other
+    row is read as a charge after all.
+    """
+    n = len(charges)
+    tail = [f for f in far_rows if f[0] == n]
+    if tail and len(tail) == len(far_rows):
+        amounts = [f[1] for f in tail]
+        # the group totals may be listed in another order than their lines (LABOR lines first, PARTS total first)
+        if len(amounts) >= 2 and any(_splits(charges, p) for p in itertools.permutations(amounts[:5])) and len(amounts) <= 5:
+            receipt.group_totals.extend(amounts)
+        else:
+            receipt.other = sum(amounts, Decimal(0))
+            receipt.notes.append("amounts below the lines, without a known label, counted as other charges: "
+                                 + ", ".join(f"{f[2]} {f[1]}" for f in tail))
+        return
+    start, back = 0, []
+    for pos, amount, label, idx in far_rows:
+        if pos > start and _sum(charges[start:pos]) == amount:
+            receipt.group_totals.append(amount)
+            start = pos
+        else:
+            back.append(Charge(name=label, amount=amount, rows=[idx]))
+            back[-1].rows.append(-pos - 1)  # remember the position; removed below
+    for c in reversed(back):
+        pos = -c.rows.pop() - 1
+        charges.insert(pos, c)
+
+
+def _splits(cs: Sequence[Charge], groups: Sequence[Decimal]) -> bool:
+    """True if the lines, in order, split into runs that add up to each group total."""
+    i = 0
+    for g in groups:
+        run, start = Decimal(0), i
+        while i < len(cs) and run != g:
+            run += cs[i].line_total
+            i += 1
+        if run != g or i == start:
+            return False
+    return i == len(cs)
+
+
 def _reconcile(receipt: Receipt, after: Sequence[Decimal], payments: Sequence[Decimal] = ()) -> None:
     """Use the receipt's own arithmetic to fix what the layout alone cannot decide.
 
@@ -601,7 +673,7 @@ def _reconcile(receipt: Receipt, after: Sequence[Decimal], payments: Sequence[De
     - An unlabelled amount below the charges that equals subtotal + tax + service +
       discount is the total.
     """
-    extras = sum((x or Decimal(0)) for x in (receipt.tax, receipt.service, receipt.discount))
+    extras = sum((x or Decimal(0)) for x in (receipt.tax, receipt.service, receipt.discount, receipt.other))
     target = receipt.subtotal
     if target is None and receipt.total is not None:
         target = receipt.total - extras
@@ -652,7 +724,7 @@ def _check(receipt: Receipt) -> None:
         review.append("a charge line has no amount")
     target = receipt.subtotal
     if target is None and receipt.total is not None:
-        extras = sum((x or Decimal(0)) for x in (receipt.tax, receipt.service, receipt.discount))
+        extras = sum((x or Decimal(0)) for x in (receipt.tax, receipt.service, receipt.discount, receipt.other))
         target = receipt.total - extras
     if receipt.total is None:
         review.append("no total found")
