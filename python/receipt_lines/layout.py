@@ -8,6 +8,7 @@ a typical word height.
 """
 from __future__ import annotations
 
+import re
 import statistics
 from dataclasses import dataclass, field
 from typing import Iterable, List, Optional, Sequence, Tuple
@@ -38,6 +39,21 @@ class Word:
     @property
     def width(self) -> float:
         return max(1.0, self.x1 - self.x0)
+
+
+def words_from_line(text: str, x0: float, y0: float, x1: float, y1: float) -> List[Word]:
+    """Split one OCR text line with its box into words, spreading the box by character position.
+
+    Some OCR engines return whole lines ("TOTAL: 9.00") rather than words; the
+    reader works on words, so each word gets the part of the box its characters span.
+    """
+    out: List[Word] = []
+    n = max(1, len(text))
+    for m in re.finditer(r"\S+", text):
+        a = x0 + (x1 - x0) * m.start() / n
+        b = x0 + (x1 - x0) * m.end() / n
+        out.append(Word(m.group(0), a, y0, b, y1))
+    return out
 
 
 @dataclass

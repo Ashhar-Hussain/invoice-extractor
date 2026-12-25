@@ -49,7 +49,7 @@ The app does not send anything to FBR. It prepares the data; reporting invoices 
 
 ## Python: charge lines from any OCR, without a language model
 
-[`python/`](python) holds a separate reader for when an OCR service already gives every word with its position: it finds the charge lines (name, quantity, unit price, amount), the subtotal, tax and total, and flags documents whose numbers do not agree. Standard-library Python 3.11+, no templates and no AI APIs. On the 100 test receipts of CORD v2 it finds 95.6% of the line amounts and the right total on 93.7% of receipts ([details and all scores](python/README.md)).
+[`python/`](python) holds a separate reader for when an OCR service already gives every word with its position: it finds the shop name, date and invoice number, the charge lines (name, quantity, unit price, amount), the subtotal, tax and total, and flags documents whose numbers do not agree. Standard-library Python 3.11+, no templates and no AI APIs. On held-out test receipts it finds 95.6% of the line amounts (CORD v2) and gets the shop name right on 90.9% and the date on 98.9% (SROIE) ([details and all scores](python/README.md)).
 
 ## Accuracy
 

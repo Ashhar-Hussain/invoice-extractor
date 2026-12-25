@@ -123,3 +123,57 @@ def test_total_on_the_row_below_its_label():
     ]
     r = extract(page(lines))
     assert r.total == D("25.00") and [c.amount for c in r.charges] == [D("25.00")]
+
+
+def test_words_from_line_splits_a_text_line():
+    from receipt_lines import words_from_line
+    ws = words_from_line("TOTAL: 9.00", 100, 10, 210, 30)
+    assert [w.text for w in ws] == ["TOTAL:", "9.00"]
+    assert ws[0].x0 == 100 and ws[-1].x1 == 210 and ws[1].x0 > ws[0].x1
+
+
+def header_page(lines):
+    from receipt_lines import words_from_line
+    words = []
+    for r, text in enumerate(lines):
+        words += words_from_line(text, 40, 20 + 30 * r, 40 + 10 * len(text), 40 + 30 * r)
+    return words
+
+
+def test_shop_name_date_and_invoice_number():
+    from receipt_lines import read_header
+    h = read_header(header_page([
+        "*** COPY ***", "OJC MARKETING SDN BHD", "ROC NO: 538358-H", "NO 2 & 4, JALAN BAYU 4",
+        "TEL:07-388 2218", "TAX INVOICE", "INVOICE NO : PEGIV-1030765", "DATE : 15/01/2019 11:05",
+    ]))
+    assert h.shop_name == "OJC MARKETING SDN BHD"
+    assert h.date == "15/01/2019"
+    assert h.invoice_number == "PEGIV-1030765"
+
+
+def test_shop_name_on_two_lines_and_registration_number():
+    from receipt_lines import read_header
+    h = read_header(header_page(["NANDO'S CHICKENLAND MALAYSIA", "SDN BHD (284583-M)", "LOT 1-2, JALAN 1", "28 MAR 18"]))
+    assert h.shop_name == "NANDO'S CHICKENLAND MALAYSIA SDN BHD"
+    assert h.date == "28 MAR 18"
+
+
+@pytest.mark.parametrize("text, dmy", [("15/01/2019", (15, 1, 2019)), ("12/28/2017", (28, 12, 2017)),
+                                       ("2018-03-23", (23, 3, 2018)), ("27 MAR 2018", (27, 3, 2018)),
+                                       ("Mar 5, 2026", (5, 3, 2026)), ("43-45-47", None)])
+def test_dates(text, dmy):
+    from receipt_lines.header import parse_date
+    assert parse_date(text) == dmy
+
+
+def test_total_named_with_its_tax_and_rounding():
+    lines = [
+        [(20, "1"), (60, "Notebook"), right(600, "8.49")],
+        [(300, "TOTAL"), (360, "EXCL"), (410, "GST"), right(600, "8.49")],
+        [(300, "GST"), (340, "6%"), right(600, "0.51")],
+        [(300, "TOTAL"), (360, "INCL"), (410, "GST"), right(600, "9.00")],
+        [(300, "CASH"), right(600, "50.00")],
+    ]
+    r = extract(page(lines))
+    assert (r.subtotal, r.tax, r.total) == (D("8.49"), D("0.51"), D("9.00"))
+    assert r.review == []

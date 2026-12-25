@@ -1,13 +1,13 @@
 {
  "receipts": 800,
- "line_amount_recall": 97.1,
- "line_amount_precision": 95.6,
- "line_count_right": 91.5,
+ "line_amount_recall": 97.4,
+ "line_amount_precision": 95.7,
+ "line_count_right": 91.8,
  "total_right": 95.9,
- "core_values_all_right": 88.0,
- "names_right_of_matched": 87.7,
- "qty_right_of_matched": 99.0,
- "flagged_for_review": 12.6,
- "wrong_receipts_flagged": "55 of 96",
- "right_receipts_flagged": "46 of 704"
+ "core_values_all_right": 88.4,
+ "names_right_of_matched": 87.8,
+ "qty_right_of_matched": 99.1,
+ "flagged_for_review": 12.2,
+ "wrong_receipts_flagged": "52 of 93",
+ "right_receipts_flagged": "46 of 707"
 }

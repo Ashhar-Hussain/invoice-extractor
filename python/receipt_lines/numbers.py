@@ -11,7 +11,7 @@ import re
 from decimal import Decimal, InvalidOperation
 from typing import Optional
 
-_CURRENCY = re.compile(r"^(?:RP\.?|IDR|USD|US\$|RS\.?|PKR|EUR|GBP|\$|€|£)", re.I)
+_CURRENCY = re.compile(r"^(?:RP\.?|IDR|USD|US\$|RS\.?|PKR|EUR|GBP|RM|MYR|SGD|S\$|AED|INR|CAD|C\$|AUD|A\$|\$|€|£|₹|¥)", re.I)
 _BODY = re.compile(r"^\d{1,3}(?:[.,]\d{3})+(?:[.,]\d{1,2})?$|^\d+(?:[.,]\d{1,2})?$|^\d+$")
 _QTY = re.compile(r"^(?:[xX×*])?(\d{1,3})(?:[xX×*]|pcs|pc|ea)?$", re.I)
 _QTY_DECIMAL = re.compile(r"^(\d{1,3})[.,]0{1,2}$")
@@ -47,6 +47,8 @@ def parse_amount(text: str) -> Optional[Decimal]:
     if not seps:
         if len(t) < 3 and t.strip("0") != "" and not signed:
             return None  # 1- and 2-digit numbers are quantities; a lone 0 or a signed -45 is an amount
+        if len(t) >= 9 or (len(t) > 2 and t.startswith("0")):
+            return None  # barcodes, phone and registration numbers, not money
         value = t
     else:
         last = groups[-1]

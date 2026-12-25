@@ -32,6 +32,7 @@ from .numbers import has_letters, is_code, is_measure, parse_amount, parse_quant
 # (with dots and colons removed), so "SUBTOTAL" never matches inside a product name.
 SUMMARY_WORDS: Dict[str, Sequence[str]] = {
     "subtotal": ["SUBTOTAL", "SUB TOTAL", "SUB-TOTAL", "SUBTTL", "SUB TTL", "SUB JUMLAH", "NET SALES", "AMOUNT BEFORE TAX"],
+    "summary_table": ["GST SUMMARY", "TAX SUMMARY", "VAT SUMMARY", "SST SUMMARY"],
     "tax": ["TAX", "PPN", "PB1", "PB 1", "VAT", "GST", "HST", "PST", "PAJAK", "SALES TAX", "SST", "MWST", "IVA"],
     "service": ["SERVICE", "SERVICE CHARGE", "SERV", "SVC", "SVC CHG", "S/C", "SC", "SERVICE CHG", "TIP", "GRATUITY"],
     "discount": ["DISC", "DISCOUNT", "DISKON", "POTONGAN", "VOUCHER", "PROMO", "COUPON", "SAVINGS", "MEMBER DISC"],
@@ -59,8 +60,24 @@ def _norm(text: str) -> str:
 
 
 # whole words only; a "/" next to a word makes it part of a code ("SC/P" is a product)
-_PATTERNS = {kind: re.compile(r"(?<![A-Z0-9/])(?:" + "|".join(re.escape(_norm(w)) for w in sorted(ws, key=len, reverse=True)) + r")(?![A-Z0-9/])")
+_PATTERNS = {kind: re.compile(r"(?<![A-Z0-9])(?:" + "|".join(re.escape(_norm(w)) for w in sorted(ws, key=len, reverse=True)) + r")(?![A-Z0-9])")
              for kind, ws in SUMMARY_WORDS.items()}
+
+
+_ALL_WORDS = {_norm(w) for ws in SUMMARY_WORDS.values() for w in ws}
+
+
+def _match(kind: str, t: str) -> bool:
+    """A summary word as a whole word. Joined by "/" to a word that is not itself a
+    summary word, it is part of a product name or code ("SC/P", "PST/BAKSO"); joined
+    to another summary word it still counts ("GST/TAX")."""
+    for m in _PATTERNS[kind].finditer(t):
+        after = re.match(r"\s?/\s*([A-Z0-9]*)", t[m.end():])
+        before = re.search(r"([A-Z0-9]+)\s*/\s?$", t[:m.start()])
+        if (after and after.group(1) not in _ALL_WORDS) or (before and before.group(1) not in _ALL_WORDS):
+            continue
+        return True
+    return False
 
 
 # Point-of-sale codes: TA1 = taxable amount (a subtotal), TX1 = the tax on it.
@@ -83,14 +100,26 @@ def _one_edit(a: str, b: str) -> bool:
     return False
 
 
+_TAXWORD = r"(?:GST|SST|TAX|VAT|PPN|HST|PB1)"
+
+
 def summary_kind(label: str) -> Optional[str]:
     """Which summary row a label is, or None for a charge or text row."""
     t = _norm(label)
     if not t:
         return None
-    for kind in ("subtotal", "change", "rounding", "discount", "count", "payment", "service", "tax", "total"):
-        if _PATTERNS[kind].search(t):
-            if kind == "count" and _PATTERNS["total"].search(t) and not re.search(r"\b(QTY|ITEMS?)\b", t):
+    # totals that name the tax: "TOTAL INCL GST" is the total, "TOTAL EXCL GST" the subtotal,
+    # "TOTAL GST" the tax; "TOTAL ROUNDED" is the total after rounding
+    if re.search(r"\bTOTAL\b|\bAMOUNT\b|\bSALES\b", t):
+        if re.search(r"\bINCL?(USIVE|UDING|UDED|UDES?)?\b|\bINC\b|\bWITH\b", t) and re.search(_TAXWORD, t):
+            return "total"
+        if re.search(r"\bEXCL?(USIVE|UDING|UDED)?\b|\bEXC\b|\bBEFORE\b|\bW/?O\b|\bWITHOUT\b", t) and re.search(_TAXWORD, t):
+            return "subtotal"
+        if re.search(r"\bROUNDED\b|\bAFTER\s+(ADJ|ROUND)", t):
+            return "total"
+    for kind in ("summary_table", "subtotal", "change", "rounding", "discount", "count", "payment", "service", "tax", "total"):
+        if _match(kind, t):
+            if kind == "count" and _match("total", t) and not re.search(r"\b(QTY|ITEMS?)\b", t):
                 continue
             return kind
     for pattern, kind in _CODES:
@@ -159,11 +188,31 @@ class Receipt:
         return conv(d)
 
 
-def _tokens(row: Row) -> List[Token]:
-    return [Token(w, parse_amount(w.text), parse_quantity(w.text)) for w in row.words]
+def _tokens(row: Row, cents: bool = False) -> List[Token]:
+    """Words of a row, read as amounts and quantities.
+
+    cents: the document writes amounts with two decimals (15.00), so a plain integer
+    such as 2230 or 40170 is a time, a postcode or a code, not money.
+    """
+    out = []
+    for w in row.words:
+        a = parse_amount(w.text)
+        if cents and a is not None and a != 0 and not re.search(r"[.,]\d{1,2}$", w.text.strip().rstrip(".,:;-")):
+            a = None
+        out.append(Token(w, a, parse_quantity(w.text)))
+    return out
 
 
-def _amount_column(rows: Sequence[Row], tol: float):
+def _uses_cents(rows: Sequence[Row]) -> bool:
+    """True if most amounts on the page end in two decimals (15.00, 1,234.50)."""
+    amounts = [w.text.strip().rstrip(".,:;-") for r in rows for w in r.words if parse_amount(w.text) not in (None,)]
+    if len(amounts) < 3:
+        return False
+    cents = sum(1 for a in amounts if re.search(r"(?<![.,]\d{3})[.,]\d{2}$", a) and not re.search(r"[.,]\d{3}$", a))
+    return cents >= 0.6 * len(amounts)
+
+
+def _amount_column(rows: Sequence[Row], tol: float, cents: bool = False):
     """The column of line amounts as a line x = a + b*y through the amounts' right edges.
 
     Photos taken at an angle make a printed column lean, so we fit a line (allowing a
@@ -173,7 +222,7 @@ def _amount_column(rows: Sequence[Row], tol: float):
     """
     pts = []
     for r in rows:
-        xs = [t.word.x1 for t in _tokens(r) if t.amount is not None]
+        xs = [t.word.x1 for t in _tokens(r, cents) if t.amount is not None]
         if xs:
             pts.append((r.cy, max(xs)))
     if not pts:
@@ -289,10 +338,11 @@ def _read_lines(rows: Sequence[Row], tol_chars: float, tol_width: float) -> tupl
     width = max(r.x1 for r in rows) - min(r.x0 for r in rows)
     char_w = statistics.median(w.width / max(1, len(w.text)) for r in rows for w in r.words)
     tol = max(tol_chars * char_w, tol_width * width, 3.0)
-    col = _amount_column(rows, tol)
+    cents = _uses_cents(rows)
+    col = _amount_column(rows, tol, cents)
     lines = []
     for i, r in enumerate(rows):
-        toks = _tokens(r)
+        toks = _tokens(r, cents)
         amt = None
         if col is not None:
             edge = col[0] + col[1] * r.cy
@@ -325,7 +375,7 @@ def _read_lines(rows: Sequence[Row], tol_chars: float, tol_width: float) -> tupl
                         label.sort(key=lambda u: u.word.x0)
                         grown = True
         kind = summary_kind(" ".join(t.text for t in label) if label else r.text)
-        if kind in ("service", "tax", "discount") and label and any(
+        if kind in ("service", "tax", "discount", "payment", "change", "rounding") and label and any(
                 t.qty is not None and t.word.x1 <= label[0].word.x0 for t in nums):
             kind = None  # a quantity before the name: a charge whose name looks like a label
         lines.append(_Line(i, r, label, amt, nums, kind))
@@ -364,6 +414,7 @@ def extract(words: Sequence[Word], tol_chars: float = 3.0, tol_width: float = 0.
     totals: List[Decimal] = []  # amounts of rows labelled total, in order
     after: List[Decimal] = []  # amounts of unlabelled rows below the charges
     payments: List[Decimal] = []  # amounts paid (cash, card ...), which often repeat the total
+    rounding: List[Decimal] = []  # rounding adjustments printed after the total
     paid = False
     in_items = True
     pending_name: Optional[_Line] = None  # a name with no amount, waiting for its numbers row
@@ -385,10 +436,12 @@ def extract(words: Sequence[Word], tol_chars: float = 3.0, tol_width: float = 0.
             if receipt.item_count is None:
                 receipt.item_count = q
             # "TOTAL (Qty 1.00) 30,000": a count and the total on one row
-            if (amount is not None and line.amt is not None and parse_quantity(line.amt.text) is None
-                    and _PATTERNS["total"].search(_norm(line.text)) and not paid):
+            if (amount is not None and line.amt is not None and _match("total", _norm(line.text)) and not paid
+                    and (parse_quantity(line.amt.text) is None or line.qty() is not None)):
                 totals.append(amount)
             return
+        if kind == "rounding" and amount is not None and totals and not paid:
+            rounding.append(amount)
         if kind in ("payment", "change", "rounding") or amount is None:
             paid = paid or kind in ("payment", "change")
             if kind == "payment" and amount is not None:
@@ -425,6 +478,8 @@ def extract(words: Sequence[Word], tol_chars: float = 3.0, tol_width: float = 0.
             summary(nxt.kind, r.amount, nxt)
             i += 2
             continue
+        if r.kind == "summary_table" and (totals or paid):
+            break  # a GST/VAT summary table below the receipt repeats amounts; stop reading
         if r.kind and (r.amount is not None or r.kind == "count"):
             summary(r.kind, r.amount, r)
             i += 1
@@ -522,6 +577,11 @@ def extract(words: Sequence[Word], tol_chars: float = 3.0, tol_width: float = 0.
         receipt.total = totals[-1]  # "TOTAL" then "GRAND TOTAL": the last one before payment
         if receipt.subtotal is None and len(totals) > 1:
             receipt.subtotal = totals[0]
+        if rounding:
+            rounded = receipt.total + sum(rounding, Decimal(0))
+            if rounded in after:
+                receipt.notes.append(f"total {receipt.total} rounded to {rounded}")
+                receipt.total = rounded  # the rounded amount printed below "ROUNDING"
     receipt.charges = charges
     _reconcile(receipt, after, payments)
     _check(receipt)
