@@ -1,0 +1,13 @@
+{
+ "receipts": 100,
+ "line_amount_recall": 98.2,
+ "line_amount_precision": 97.7,
+ "line_count_right": 93.0,
+ "total_right": 98.0,
+ "core_values_all_right": 90.0,
+ "names_right_of_matched": 89.4,
+ "qty_right_of_matched": 99.0,
+ "flagged_for_review": 13.0,
+ "wrong_receipts_flagged": "5 of 10",
+ "right_receipts_flagged": "8 of 90"
+}

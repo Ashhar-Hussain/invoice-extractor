@@ -47,6 +47,10 @@ Since 2025, FBR requires every sales tax registered business to issue digital in
 
 The app does not send anything to FBR. It prepares the data; reporting invoices to FBR goes through FBR's own system or a licensed integrator.
 
+## Python: charge lines from any OCR, without a language model
+
+[`python/`](python) holds a separate reader for when an OCR service already gives every word with its position: it finds the charge lines (name, quantity, unit price, amount), the subtotal, tax and total, and flags documents whose numbers do not agree. Standard-library Python 3.11+, no templates and no AI APIs. On the 100 test receipts of CORD v2 it finds 95.6% of the line amounts and the right total on 93.7% of receipts ([details and all scores](python/README.md)).
+
 ## Accuracy
 
 Tested on 63 documents with answer keys ([`samples/ground_truth.json`](samples/ground_truth.json), [`samples/pk/ground_truth.json`](samples/pk/ground_truth.json)):

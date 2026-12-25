@@ -1,0 +1,14 @@
+[project]
+name = "receipt-lines"
+version = "0.1.0"
+description = "Charge lines, totals and arithmetic checks from OCR words with positions, without a language model"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest"]
+eval = ["pyarrow", "requests"]
+
+[tool.setuptools]
+packages = ["receipt_lines"]

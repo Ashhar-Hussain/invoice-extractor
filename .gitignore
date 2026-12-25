@@ -3,3 +3,6 @@ node_modules/
 *.traineddata
 .DS_Store
 .netlify/
+__pycache__/
+.pytest_cache/
+python/cord/
