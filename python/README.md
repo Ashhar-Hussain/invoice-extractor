@@ -53,15 +53,15 @@ Shop names are compared in capitals with spaces and punctuation removed (so "TIM
 
 | | Train (800) | Validation (100) | Test (100) |
 |---|---|---|---|
-| Line amounts found (recall) | 97.1% | 98.2% | 95.6% |
-| Lines returned that are real lines (precision) | 95.6% | 97.7% | 92.3% |
-| Receipts with the right number of lines | 91.5% | 93.0% | 88.0% |
+| Line amounts found (recall) | 97.4% | 98.6% | 95.6% |
+| Lines returned that are real lines (precision) | 95.7% | 97.8% | 92.3% |
+| Receipts with the right number of lines | 91.8% | 94.0% | 88.0% |
 | Receipts with the right total | 95.9% | 98.0% | 93.7% |
-| Receipts with every line amount, the line count and the total right | 88.0% | 90.0% | 83.0% |
-| Line names exactly right (of the matched lines) | 87.7% | 89.4% | 92.5% |
-| Quantities right (of the matched lines) | 99.0% | 99.0% | 100.0% |
-| Wrong receipts that were flagged | 55 of 96 | 5 of 10 | 8 of 17 |
-| Right receipts that were flagged | 46 of 704 | 8 of 90 | 7 of 83 |
+| Receipts with every line amount, the line count and the total right | 88.4% | 91.0% | 83.0% |
+| Line names exactly right (of the matched lines) | 87.8% | 89.4% | 92.5% |
+| Quantities right (of the matched lines) | 99.1% | 99.0% | 100.0% |
+| Wrong receipts that were flagged | 52 of 93 | 4 of 9 | 8 of 17 |
+| Right receipts that were flagged | 46 of 707 | 8 of 91 | 7 of 83 |
 
 Score files: [`eval/results/`](eval/results). To reproduce:
 
